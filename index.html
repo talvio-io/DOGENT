@@ -938,19 +938,19 @@ and at the last cycle — 1 = 10,000, always.</pre>
             <span class="chip">Neck accessory<b>bandana · scarf · chain · bone charm</b></span>
             <span class="chip">Background<b>charcoal · dark gold · dark green · dark red</b></span>
           </div>
-          <p style="color:var(--muted); font-size:14.5px; margin:16px 0 0; max-width:72ch;"><strong style="color:var(--ink-2)">Numbering rule — sequential, in purchase order.</strong> Numbers are issued in order, starting at #001: the first buyer receives #001, the second #002, and so on until #155. There is no picking your number and no random draw for the number itself. The tag material on each number follows the committed rarity split below — Steel 102 · Bronze 33 · Black 14 · Gold 6 — assigned across the sequence before the sale opens, so the total of each metal is exact and can be checked against the table.</p>
+          <p style="color:var(--muted); font-size:14.5px; margin:16px 0 0; max-width:72ch;"><strong style="color:var(--ink-2)">Numbering rule — sequential, in purchase order.</strong> Numbers are issued in order, starting at #001: the first buyer receives #001, the second #002, and so on until #155. There is no picking your number and no random draw for the number itself. The tag material on each number follows the committed rarity split below — Steel 100 · Bronze 28 · Black 17 · Gold 10 — assigned across the sequence before the sale opens, so the total of each metal is exact and can be checked against the table.</p>
           <div class="rarity">
             <h3>Tag material rarity — the 155 split</h3>
-            <p>Rarity is set by the metal of the tag itself. Steel is the standard issue; gold is struck only 6 times in the whole run — and a gold tag on a low number is the combination everyone will hunt.</p>
+            <p>Rarity is set by the metal of the tag itself. Steel is the standard issue; gold is struck only 10 times in the whole run — and a gold tag on a low number is the combination everyone will hunt.</p>
             <table class="rarity-table">
               <thead>
                 <tr><th scope="col">Tag material</th><th scope="col" class="n">Count</th><th scope="col" class="n">Share of 155</th></tr>
               </thead>
               <tbody>
-                <tr><td>Steel</td><td class="n">102</td><td class="n">65.8%</td></tr>
-                <tr><td>Bronze</td><td class="n">33</td><td class="n">21.3%</td></tr>
-                <tr><td>Black</td><td class="n">14</td><td class="n">9.0%</td></tr>
-                <tr><td class="mat-gold">Gold</td><td class="n">6</td><td class="n">3.9%</td></tr>
+                <tr><td>Steel</td><td class="n">100</td><td class="n">64.5%</td></tr>
+                <tr><td>Bronze</td><td class="n">28</td><td class="n">18.1%</td></tr>
+                <tr><td>Black</td><td class="n">17</td><td class="n">11.0%</td></tr>
+                <tr><td class="mat-gold">Gold</td><td class="n">10</td><td class="n">6.4%</td></tr>
               </tbody>
               <tfoot>
                 <tr><td>Total</td><td class="n">155</td><td class="n">100%</td></tr>
@@ -1052,7 +1052,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
             </details>
             <details class="faq-item">
               <summary>What is the DOGENT Dog Tag NFT — is it the same as a shard?</summary>
-              <p>No. The Dog Tag is a separate NFT product from the shards: supply 155, limit 1 per Agent ID wallet, and all 155 are unique — no two are exactly alike, with every trait combination (number, tag material, fur, vest, hat, glasses, expression, socks/shoes, gloves, bandana, background) used only once. Numbers are issued sequentially in purchase order from #001, with tag material following the rarity split Steel 102 / Bronze 33 / Black 14 / Gold 6. Shards remain the main product — collected through the 20-minute cycles and swappable for $DOGENT. The Dog Tag is a credential: it gives holders access to special holder-only events funded from the 3% team + event share, priority for future events, and a holder cap of 30 shards per cycle — 3× the standard max of 10. Its price is set at 0.005 BNB, and all sale proceeds go to the treasury wallet — never to a personal wallet (0.775 BNB in total if all 155 sell).</p>
+              <p>No. The Dog Tag is a separate NFT product from the shards: supply 155, limit 1 per Agent ID wallet, and all 155 are unique — no two are exactly alike, with every trait combination (number, tag material, fur, vest, hat, glasses, expression, socks/shoes, gloves, bandana, background) used only once. Numbers are issued sequentially in purchase order from #001, with tag material following the rarity split Steel 100 / Bronze 28 / Black 17 / Gold 10. Shards remain the main product — collected through the 20-minute cycles and swappable for $DOGENT. The Dog Tag is a credential: it gives holders access to special holder-only events funded from the 3% team + event share, priority for future events, and a holder cap of 30 shards per cycle — 3× the standard max of 10. Its price is set at 0.005 BNB, and all sale proceeds go to the treasury wallet — never to a personal wallet (0.775 BNB in total if all 155 sell).</p>
             </details>
             <details class="faq-item">
               <summary>What exactly do I receive?</summary>
@@ -1209,8 +1209,8 @@ and at the last cycle — 1 = 10,000, always.</pre>
            bandana/neck accessory, background) is assigned per number
            before rendering and never reused. Numbers are issued
            sequentially in purchase order from #001; tag material
-           follows the rarity split Steel 102 / Bronze 33 / Black 14 /
-           Gold 6. Shards remain the main product; this changes no
+           follows the rarity split Steel 100 / Bronze 28 / Black 17 /
+           Gold 10. Shards remain the main product; this changes no
            shard, token, referral, or swap numbers. */
         /* Holder events for Dog Tag holders are funded from the
            team + event reserve above (3% / 300,000 shards). */
@@ -1225,7 +1225,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
           holderMultiplier: 3,
           numbering: "sequential — in purchase order from #001",
           unique: true,
-          rarity: { steel: 102, bronze: 33, black: 14, gold: 6 }
+          rarity: { steel: 100, bronze: 28, black: 17, gold: 10 }
         },
         lanes: {
           scout:  { label: "SCOUT",  priceBNB: 0,        maxPerWallet: 10, agentIdRequired: true,  pulls: "Pup only" },
