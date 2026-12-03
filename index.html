@@ -949,6 +949,30 @@ and at the last cycle — 1 = 10,000, always.</pre>
         </div>
       </section>
 
+      
+      <!-- ============ TRACK RECORD ============ -->
+      <section id="track">
+        <div class="wrap">
+          <p class="kicker">Track record</p>
+          <h2 class="sec-title">Shards minted, <em>cycle by cycle.</em></h2>
+          <p class="sec-sub">The recorded cycle history from <b>track.json</b> — the same public file agents and aggregators read. Short projects have no curve. <strong style="color:var(--ink-2)">This one is drawn only from cycles that actually happened.</strong></p>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:18px; align-items:start; margin-top:26px;">
+            <div class="stat-card" style="padding:22px;">
+              <div id="trackChart"></div>
+              <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); margin-top:10px;">
+                <span id="trackFirst">—</span><span id="trackMid">—</span><span id="trackLast">—</span>
+              </div>
+            </div>
+            <div style="display:grid; gap:18px;">
+              <div class="stat-card"><div class="lbl">Cycles closed &amp; recorded</div><div class="big" id="trackCycles">–</div><div class="sub">recorded in track.json</div></div>
+              <div class="stat-card"><div class="lbl">Shards minted</div><div class="big" id="trackMinted">–</div><div class="sub">across those closed cycles</div></div>
+              <div class="stat-card"><div class="lbl">$DOGENT claimed</div><div class="big" id="trackClaimed">–</div><div class="sub">swapped &amp; paid out so far</div></div>
+            </div>
+          </div>
+          <p class="sec-sub" id="trackNote" style="margin-top:16px; font-size:13px;">Reading track.json…</p>
+        </div>
+      </section>
+
       <!-- ============ DOG TAG NFT ============ -->
       <section id="dogtag">
         <div class="wrap">
@@ -1221,6 +1245,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
               <li><a href="#tiers">The tags</a></li>
               <li><a href="#token">Token &amp; swap</a></li>
               <li><a href="#board">Top Inviters</a></li>
+              <li><a href="#track">Track record</a></li>
               <li><a href="#dogtag">Dog Tag NFT · 155</a></li>
               <li><a href="#contracts">Contracts</a></li>
             </ul>
@@ -1558,6 +1583,42 @@ and at the last cycle — 1 = 10,000, always.</pre>
         }
       }
 
+      function renderTrack() {
+        fetch("track.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
+          var cycles = (data && data.cycles) || [];
+          var minted = 0, claimed = 0;
+          cycles.forEach(function (c) { minted += c.minted || 0; claimed += c.claimed || 0; });
+          $("trackCycles").textContent = fmt(cycles.length);
+          $("trackMinted").textContent = fmt(minted);
+          $("trackClaimed").textContent = fmt(claimed);
+          var box = $("trackChart");
+          if (!cycles.length) {
+            box.innerHTML = '<svg viewBox="0 0 720 240" style="width:100%; display:block;"><line x1="10" y1="210" x2="710" y2="210" stroke="#2a2d33" stroke-width="1"/><text x="360" y="118" text-anchor="middle" fill="#8b929e" font-family="Space Mono, monospace" font-size="15">No sealed cycles yet — the first bar appears when Cycle 1 closes at launch.</text></svg>';
+            $("trackFirst").textContent = "Cycle —";
+            $("trackMid").textContent = "Cumulative 0 shards";
+            $("trackLast").textContent = "Cycle —";
+            $("trackNote").textContent = "DOGENT is in pre-launch: no cycle has run yet, so the record is honestly empty. Bars are cumulative — each bar is the running total of shards after that cycle, oldest to newest.";
+            return;
+          }
+          var cum = 0, max = 0;
+          var series = cycles.map(function (c) { cum += c.minted || 0; if (cum > max) max = cum; return cum; });
+          var W = 720, base = 210;
+          var bw = Math.max(2, Math.floor((W - 20) / series.length) - 1);
+          var rects = series.map(function (v, i) {
+            var h = Math.max(2, Math.round((v / max) * 190));
+            var x = 10 + i * (bw + 1), y = base - h;
+            return '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" fill="#f0b90b" opacity="' + (0.35 + 0.65 * (v / max)).toFixed(2) + '"><title>Cycle ' + cycles[i].cycle + " · cumulative " + fmt(v) + " shards</title></rect>";
+          }).join("");
+          box.innerHTML = '<svg viewBox="0 0 720 240" style="width:100%; display:block;">' + rects + '<line x1="10" y1="210" x2="710" y2="210" stroke="#2a2d33" stroke-width="1"/></svg>';
+          $("trackFirst").textContent = "Cycle " + cycles[0].cycle;
+          $("trackMid").textContent = "Cumulative " + fmt(minted) + " shards";
+          $("trackLast").textContent = "Cycle " + cycles[cycles.length - 1].cycle;
+          $("trackNote").textContent = "Bars are cumulative: each bar is the running total of shards after that cycle, oldest to newest. Claimed counts swaps from unlocked cycles only." + (data.updated ? " Snapshot: " + data.updated + "." : "");
+        }).catch(function () {
+          $("trackNote").textContent = "track.json unreachable — no numbers are shown until the record file answers.";
+        });
+      }
+
       function buildStatic() {
         /* CONFIG-driven numbers */
         document.querySelectorAll("[data-fact='supply']").forEach(function (el) { el.textContent = fmt(CONFIG.supply); });
@@ -1619,6 +1680,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
 
       document.addEventListener("DOMContentLoaded", function () {
         buildStatic();
+        renderTrack();
         /* The panel opens on whichever window is live right now. */
         state.lane = cycleInfo().free ? "scout" : "hunter";
         lastPhase = cycleInfo().free ? "free" : "paid";

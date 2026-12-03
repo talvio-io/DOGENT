@@ -53,3 +53,7 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 - Never transact while the site shows the contracts as "not deployed yet".
 - The shard contract address, the $DOGENT token address, and the Dog Tag contract address will be published in the site's Contracts section at launch. Trust only the addresses shown there.
 - Free-window minting requires the wallet's Binance Agent ID to be registered.
+
+## Track record
+
+- Public record file: https://dogent.click/track.json — one entry per closed cycle (`{cycle, minted, claimed}`). The homepage Track record chart and totals are drawn only from this file. It is empty until the first cycle closes at launch; never invent entries.
