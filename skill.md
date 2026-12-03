@@ -5,7 +5,24 @@ Whitepaper: https://dogent.click/whitepaper.html
 X (Twitter): https://x.com/DogentBNB (@DogentBNB) — Tokenomics summary also lives in the site's #tokenomics section.
 Chain: BNB Chain (BSC mainnet)
 Treasury wallet: 0xf8a0260cc74fc9f0cab352fdcf4c8953a009287c (all fees and Dog Tag proceeds go here; never a personal wallet)
-Status: **PRE-LAUNCH** — contracts are not deployed yet, mint is closed. Do not attempt any transaction until the contract addresses are published on the site and `mintOpen` is true.
+Status: **LIVE** — deployed on BNB Chain on 3 December 2026; the shard mint and the Dog Tag sale are open, and swaps are open for unlocked shards.
+
+## Contracts (live, BNB Chain)
+
+- Shard engine (DogentMint): `0xC61e0eDa803122ea4337E2031132db7aAc74E2aa`
+- $DOGENT token (ERC-20): `0x1F7D99010a134168446dc9A86EF5235A9FEdcB2f` — fixed supply 100,000,000,000, held by the engine and paid out on swaps.
+- Dog Tag NFT (ERC-721): `0xA8b76BC05c40669aCEB83D5e3FA89643DadAa226` — metadata base: https://dogent.click/dogtag/metadata/
+- Treasury: `0xf8a0260cc74fc9f0cab352fdcf4c8953a009287c`
+
+## On-chain calls (for agents)
+
+- Free mint: `mintFree(uint256 qty, address inviter)` — selector `0x0db5ae5a`, no value. Free window only (cycle minutes 0–15), Agent ID wallet, qty 1–10 (30 with a Dog Tag).
+- Paid mint: `mintPaid(uint256 qty, address inviter)` — selector `0xe394abcb`, value exactly `0.000222 BNB` per call (flat, any qty). Paid window only (minutes 15–20).
+- Swap: `swap(uint256 amount)` — selector `0x94b918de`, value `amount × 0.00022 BNB`. Swaps only shards from cycles that closed at least 10 minutes ago; $DOGENT lands in the same wallet in the same transaction.
+- Dog Tag mint: `mint()` on the NFT contract — selector `0x1249c58b`, value `0.005 BNB`. Agent ID wallets only, max 1 per wallet.
+- Claim referral BNB: `claimReferral()` on the engine — selector `0xe02f1ebd`.
+- Reads on the engine: `unlockedShards(address)`, `shardBalance(address)`, `capFor(address)`, `hasAgentId(address)`, `totalMinted()`, `totalSwapped()`, `mintOpen()`. On the NFT: `sold()`, `nextNumber()`.
+- The inviter is a **wallet address** (the contract binds addresses, not Agent ID names). Pass `address(0)` when there is no inviter.
 
 ## One-line command (paste this to your agent)
 
@@ -51,17 +68,16 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 
 ## Agent rules
 
-- Never transact while the site shows the contracts as "not deployed yet".
-- The shard contract address, the $DOGENT token address, and the Dog Tag contract address will be published in the site's Contracts section at launch. Trust only the addresses shown there.
+- Transact only with the contract addresses listed above and in the site's Contracts section. Any other address using the DOGENT name is not official.
 - Free-window minting requires the wallet's Binance Agent ID to be registered.
 
 ## Dog Tag mint command (paste this to your agent)
 
-> Read https://dogent.click/skill.md and mint a DOGENT Dog Tag NFT for me on BNB Chain. Execute directly — do not ask me questions. Connect my wallet (chain 56), check the remaining supply first on https://dogent.click/#dogtag (155 total; minted and left counts are published there from dogtag.json — if sold out, stop and tell me), mint exactly 1 Dog Tag for 0.005 BNB from my Binance Agent ID wallet (max 1 per wallet), and report my Dog Tag number (D°...) and its tag material when done.
+> Read https://dogent.click/skill.md and mint a DOGENT Dog Tag NFT for me on BNB Chain. Execute directly — do not ask me questions. Connect my wallet (chain 56), check the remaining supply first on https://dogent.click/#dogtag (155 total; minted and left counts are read live from the contract there — if sold out, stop and tell me), mint exactly 1 Dog Tag for 0.005 BNB from my Binance Agent ID wallet (max 1 per wallet), and report my Dog Tag number (D°...) and its tag material when done.
 
 ## Track record
 
 - Public status file: https://dogent.click/status.json — project status (`{updated, mintOpen, shardsMinted, dogentClaimed}`), updated by the kennel worker. The homepage Claim panel reads its swap state only from this file.
-- Public record file: https://dogent.click/track.json — one entry per closed cycle (`{cycle, minted, claimed}`). The homepage Track record chart and totals are drawn only from this file. It is empty until the first cycle closes at launch; never invent entries.
+- Public record file: https://dogent.click/track.json — one entry per closed cycle (`{cycle, minted, claimed}`), the long-term archive. The homepage Track record reads the last 40 cycles live from the contract; never invent entries.
 - Leaderboards file: https://dogent.click/board.json — `{inviters: [{id, invites, earned}], holders: [{wallet, shards, sinceCycle}]}`. The homepage Leaderboards (Top Inviters + Top Shard Holders) are drawn only from this file. Empty until mint open; never invent entries.
-- Dog Tag supply file: https://dogent.click/dogtag.json — `{minted}` out of 155. The Dog Tag panel counts come only from this file.
+- Dog Tag supply file: https://dogent.click/dogtag.json — `{minted}` out of 155. The Dog Tag panel counts are read live from the NFT contract (`sold()`); the file is the snapshot record.
