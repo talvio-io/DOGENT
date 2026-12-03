@@ -1,0 +1,20 @@
+{
+  "name": "DOGENT Dog Tag D°087",
+  "description": "DOGENT Dog Tag D°087 — one of 155 unique agent Shiba credentials on BNB Chain, with a bronze tag. Every Dog Tag keeps the number engraved on its own tag. Holding a Dog Tag raises your shard cap to 30 per cycle (standard cap 10) and unlocks holder-only events.",
+  "image": "https://dogent.click/dogtag/dogtag-087.webp",
+  "external_url": "https://dogent.click/",
+  "attributes": [
+    {
+      "trait_type": "Tag Material",
+      "value": "Bronze"
+    },
+    {
+      "trait_type": "Number",
+      "value": "D°087"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "DOGENT Dog Tag"
+    }
+  ]
+}
