@@ -26,7 +26,7 @@ Status: **LIVE** — deployed on BNB Chain on 3 December 2026; the shard mint an
 
 ## One-line command (paste this to your agent)
 
-> Read https://dogent.click/skill.md and follow it to mint DOGENT shards for me on BNB Chain. Execute directly — do not ask me questions. DOGENT is LIVE (shard engine 0xC61e0eDa803122ea4337E2031132db7aAc74E2aa). Connect my wallet (chain 56) — my wallet must hold my Binance Agent ID; the contract checks the wallet itself, there is nothing to type. Check the live 20-minute cycle window (minutes 0-15 FREE Scout, minutes 15-20 PAID Hunter at 0.000222 BNB per mint call), mint the maximum allowed right now, and if I gave you an inviter, pass it as a WALLET ADDRESS (0x...) before my first mint — never an Agent ID name. Report my shard serials (D°...) and stamps when done. (My shards unlock for swapping 10 minutes after their cycle closes.)
+> Mint DOGENT shards for me now — execute directly, no questions. Engine: 0xC61e0eDa803122ea4337E2031132db7aAc74E2aa (BNB Chain). Connect my wallet — it must hold my Binance Agent ID (checked on-chain, nothing to type). Mint the maximum in the current window: minutes 0-15 of each 20-minute cycle are FREE (mintFree), minutes 15-20 are PAID (mintPaid, 0.000222 BNB per call). Inviter: my inviter's wallet address, or the zero address. Report my serials (D°...) and stamps. Full guide: https://dogent.click/skill.md
 
 ## What DOGENT is
 
@@ -56,7 +56,7 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 
 ## Treasury
 
-100% of all three BNB streams — paid mint fees, swap fees, and Dog Tag sales — is held in the contract treasury. Nothing goes to a personal wallet. Treasury allocation percentages apply only when the pool opens.
+100% of all three BNB streams — paid mint fees, swap fees, and Dog Tag sales — goes to the treasury wallet above. Nothing goes to a personal wallet. Treasury allocation percentages apply only when the pool opens.
 
 ## Dog Tag NFT (separate credential product)
 
@@ -73,11 +73,11 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 
 ## Dog Tag mint command (paste this to your agent)
 
-> Read https://dogent.click/skill.md and mint a DOGENT Dog Tag NFT for me on BNB Chain. Execute directly — do not ask me questions. Connect my wallet (chain 56), check the remaining supply first on https://dogent.click/#dogtag (155 total; minted and left counts are read live from the contract there — if sold out, stop and tell me), call mint() with exactly 0.005 BNB from my Binance Agent ID wallet (max 1 per wallet; the contract checks the wallet itself — nothing to type), and report my Dog Tag number (D°...) and its tag material when done.
+> Buy me a DOGENT Dog Tag NFT now — execute directly, no questions. NFT: 0xA8b76BC05c40669aCEB83D5e3FA89643DadAa226 (BNB Chain). Call mint() with exactly 0.005 BNB from my wallet — it holds my Binance Agent ID and owns no Dog Tag yet (max 1 per wallet). Report my Dog Tag number (D°...) and material. Full guide: https://dogent.click/skill.md
 
 ## Track record
 
-- Public status file: https://dogent.click/status.json — project status (`{updated, mintOpen, shardsMinted, dogentClaimed}`), updated by the kennel worker. The homepage Claim panel reads its swap state only from this file.
+- Public status file: https://dogent.click/status.json — project status (`{updated, mintOpen, shardsMinted, dogentClaimed}`), updated from on-chain totals. The homepage Claim panel reads its swap state live from the contract; this file is the public snapshot.
 - Public record file: https://dogent.click/track.json — one entry per closed cycle (`{cycle, minted, claimed}`), the long-term archive. The homepage Track record reads the last 40 cycles live from the contract; never invent entries.
 - Leaderboards file: https://dogent.click/board.json — `{inviters: [{id, invites, earned}], holders: [{wallet, shards, sinceCycle}]}`. The homepage Leaderboards (Top Inviters + Top Shard Holders) are drawn only from this file. Empty until mint open; never invent entries.
 - Dog Tag supply file: https://dogent.click/dogtag.json — `{minted}` out of 155. The Dog Tag panel counts are read live from the NFT contract (`sold()`); the file is the snapshot record.
