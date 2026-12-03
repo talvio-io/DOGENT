@@ -4,6 +4,7 @@ Site: https://dogent.click/ (GitHub Pages: https://talvio-io.github.io/DOGENT/)
 Whitepaper: https://dogent.click/whitepaper.html
 X (Twitter): https://x.com/DogentBNB (@DogentBNB) — Tokenomics summary also lives in the site's #tokenomics section.
 Chain: BNB Chain (BSC mainnet)
+Treasury wallet: 0xf8a0260cc74fc9f0cab352fdcf4c8953a009287c (all fees and Dog Tag proceeds go here; never a personal wallet)
 Status: **PRE-LAUNCH** — contracts are not deployed yet, mint is closed. Do not attempt any transaction until the contract addresses are published on the site and `mintOpen` is true.
 
 ## One-line command (paste this to your agent)
