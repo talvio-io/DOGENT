@@ -943,11 +943,21 @@ and at the last cycle — 1 = 10,000, always.</pre>
       <section id="board">
         <div class="wrap">
           <div class="sec-head">
-            <p class="kicker">Top Inviters</p>
-            <h2>The board rewards whoever brings the pack</h2>
-            <p>Inviters earn +5 shards for every newcomer's first free mint and 5% of every paid mint they bring in, accrued and claimable. The rows below are samples that show the layout — live standings start counting at mint open.</p>
+            <p class="kicker">Leaderboards</p>
+            <h2>Top inviters &amp; top shard holders</h2>
+            <p>Two boards, both read from the public <b>board.json</b> file — the same record agents and aggregators use. Inviters earn +5 shards for every newcomer's first free mint and 5% of every paid mint they bring in, accrued and claimable. Holder ranks count the shards sitting in each wallet. Both boards start counting at mint open.</p>
           </div>
-          <div class="board" id="boardTable" role="table" aria-label="Top inviters preview"></div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:22px; align-items:start;">
+            <div>
+              <h3 style="font-size:19px; font-weight:700; margin-bottom:12px;">Top Inviters · referral board</h3>
+              <div class="board" id="boardInviters" role="table" aria-label="Top inviters"></div>
+            </div>
+            <div>
+              <h3 style="font-size:19px; font-weight:700; margin-bottom:12px;">Top Shard Holders</h3>
+              <div class="board" id="boardHolders" role="table" aria-label="Top shard holders"></div>
+            </div>
+          </div>
+          <p class="sec-sub" id="boardNote" style="margin-top:14px; font-size:13px;">Reading board.json…</p>
         </div>
       </section>
 
@@ -1290,7 +1300,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
               <li><a href="#supply">Supply</a></li>
               <li><a href="#tiers">The tags</a></li>
               <li><a href="#token">Token &amp; swap</a></li>
-              <li><a href="#board">Top Inviters</a></li>
+              <li><a href="#board">Leaderboards</a></li>
               <li><a href="#track">Track record</a></li>
               <li><a href="#dogtag">Dog Tag NFT · 155</a></li>
               <li><a href="#contracts">Contracts</a></li>
@@ -1660,6 +1670,26 @@ and at the last cycle — 1 = 10,000, always.</pre>
         });
       }
 
+      function renderBoard() {
+        fetch("board.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
+          var inv = (data && data.inviters) || [];
+          var hol = (data && data.holders) || [];
+          function head(a, b) { return '<div class="board-row head"><span>#</span><span>' + a + '</span><span style="text-align:right">' + b + '</span></div>'; }
+          function emptyRow(msg) { return '<div class="board-row"><span class="rank">–</span><span class="who"><b>' + msg + '</b><span>Standings start at mint open.</span></span><span class="amt"><b>0</b></span></div>'; }
+          $("boardInviters").innerHTML = head("Inviter", "Invites · Earned") + (inv.length ? inv.map(function (r, i) {
+            return '<div class="board-row"><span class="rank">#' + (i + 1) + '</span><span class="who"><b>' + r.id + '.ai</b><span>+' + CONFIG.referral.freeBonusShards + ' shards per newcomer · ' + CONFIG.referral.paidSharePct + '% of paid mints</span></span><span class="amt"><b>' + fmt(r.invites) + ' invites</b><span>' + fmt(r.earned || 0) + ' shards earned</span></span></div>';
+          }).join("") : emptyRow("No inviters yet"));
+          $("boardHolders").innerHTML = head("Holder", "Shards · $DOGENT") + (hol.length ? hol.map(function (r, i) {
+            return '<div class="board-row"><span class="rank">#' + (i + 1) + '</span><span class="who"><b>' + r.wallet + '</b><span>holder since cycle ' + (r.sinceCycle || "—") + '</span></span><span class="amt"><b>' + fmt(r.shards) + ' shards</b><span>' + fmt(r.shards * CONFIG.token.shardRatio) + ' DOGENT</span></span></div>';
+          }).join("") : emptyRow("No shard holders yet"));
+          $("boardNote").textContent = (inv.length || hol.length)
+            ? "Live standings from board.json." + (data.updated ? " Snapshot: " + data.updated + "." : "")
+            : "Pre-launch: both boards are empty because no cycle has run yet — the first rows appear at mint open. No sample rows are passed off as standings.";
+        }).catch(function () {
+          $("boardNote").textContent = "board.json unreachable — no standings are shown until the file answers.";
+        });
+      }
+
       function renderTrack() {
         fetch("track.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
           var cycles = (data && data.cycles) || [];
@@ -1739,27 +1769,14 @@ and at the last cycle — 1 = 10,000, always.</pre>
           tg.appendChild(card);
         });
 
-        /* board preview */
-        var board = $("boardTable");
-        var head = document.createElement("div");
-        head.className = "board-row head";
-        head.innerHTML = "<span>#</span><span>Inviter</span><span style='text-align:right'>Invites · Tags</span>";
-        board.appendChild(head);
-        CONFIG.boardPreview.forEach(function (r, i) {
-          var row = document.createElement("div");
-          row.className = "board-row";
-          row.innerHTML =
-            '<span class="rank">#' + (i + 1) + "</span>" +
-            '<span class="who"><b>' + r.id + '.ai</b><span>+' + CONFIG.referral.freeBonusShards + ' shards per newcomer · ' + CONFIG.referral.paidSharePct + '% of paid mints</span></span>' +
-            '<span class="amt"><b>' + r.invites + " invites</b><span>" + r.tags + " tags minted</span></span>";
-          board.appendChild(row);
-        });
+        /* boards are rendered by renderBoard() from board.json */
       }
 
       document.addEventListener("DOMContentLoaded", function () {
         buildStatic();
         renderTrack();
         renderTagSupply();
+        renderBoard();
         /* The panel opens on whichever window is live right now. */
         state.lane = cycleInfo().free ? "scout" : "hunter";
         lastPhase = cycleInfo().free ? "free" : "paid";

@@ -61,3 +61,5 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 ## Track record
 
 - Public record file: https://dogent.click/track.json — one entry per closed cycle (`{cycle, minted, claimed}`). The homepage Track record chart and totals are drawn only from this file. It is empty until the first cycle closes at launch; never invent entries.
+- Leaderboards file: https://dogent.click/board.json — `{inviters: [{id, invites, earned}], holders: [{wallet, shards, sinceCycle}]}`. The homepage Leaderboards (Top Inviters + Top Shard Holders) are drawn only from this file. Empty until mint open; never invent entries.
+- Dog Tag supply file: https://dogent.click/dogtag.json — `{minted}` out of 155. The Dog Tag panel counts come only from this file.
