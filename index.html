@@ -1688,7 +1688,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
         $("statYours").textContent = "0";
         $("qtyVal").textContent = state.qty;
         $("qtyHint").textContent = window.L ? window.L("max " + L.maxPerWallet + " on " + L.label, "上限 " + L.maxPerWallet + " · " + L.label) : "max " + L.maxPerWallet + " on " + L.label;
-        $("agentIdReq").textContent = L.agentIdRequired ? (window.L ? window.L("required for Scout", "侦察兵必填") : "required for Scout") : (window.L ? window.L("optional on Hunter", "猎手通道可选") : "optional on Hunter");
+        $("agentIdReq").textContent = L.agentIdRequired ? (window.L ? window.L("checked on-chain from your wallet — nothing to type", "由合约按你的钱包链上核查——无需输入") : "checked on-chain from your wallet — nothing to type") : (window.L ? window.L("not needed on Hunter", "猎手通道不需要") : "not needed on Hunter");
         /* Paid price is flat per mint, not per shard. */
         var cost = L.priceBNB;
         $("costOut").textContent = cost === 0 ? "0 BNB" : cost + " BNB";
@@ -2100,9 +2100,6 @@ and at the last cycle — 1 = 10,000, always.</pre>
             return;
           }
           if (!CONFIG.mintOpen) { setStatus("The mint is closed right now.", "err"); return; }
-          var L = lane();
-          var id = $("agentId").value.trim().replace(/\.ai$/i, "");
-          if (L.agentIdRequired && !id) { setStatus("Scout needs your Agent ID — type it above (without .ai).", "err"); $("agentId").focus(); return; }
           var inv = inviterAddress();
           var btn = $("mintBtn");
           btn.disabled = true;
