@@ -1780,6 +1780,8 @@ and at the last cycle — 1 = 10,000, always.</pre>
         /* boards are rendered by renderBoard() from board.json */
       }
 
+      window.dogentRerender = function () { paintWallet(); renderPanel(); renderTrack(); renderBoard(); renderTagSupply(); };
+
       document.addEventListener("DOMContentLoaded", function () {
         buildStatic();
         renderTrack();
