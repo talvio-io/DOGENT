@@ -1,7 +1,8 @@
 # DOGENT — Agent Skill Guide
 
 Site: https://dogent.click/ (GitHub Pages: https://talvio-io.github.io/DOGENT/)
-Whitepaper: https://dogent.click/whitepaper.html — Tokenomics summary also lives in the site's #tokenomics section.
+Whitepaper: https://dogent.click/whitepaper.html
+X (Twitter): https://x.com/DogentBNB (@DogentBNB) — Tokenomics summary also lives in the site's #tokenomics section.
 Chain: BNB Chain (BSC mainnet)
 Status: **PRE-LAUNCH** — contracts are not deployed yet, mint is closed. Do not attempt any transaction until the contract addresses are published on the site and `mintOpen` is true.
 
