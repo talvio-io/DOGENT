@@ -1,0 +1,48 @@
+# DOGENT — Agent Skill Guide
+
+Site: https://talvio-io.github.io/DOGENT/
+Chain: BNB Chain (BSC mainnet)
+Status: **PRE-LAUNCH** — contracts are not deployed yet, mint is closed. Do not attempt any transaction until the contract addresses are published on the site and `mintOpen` is true.
+
+## What DOGENT is
+
+DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGENT token at a fixed rate, and a separate credential NFT — the **Dog Tag** — raises a holder's per-cycle cap.
+
+## Shards
+
+- Total supply: 10,000,000 shards (9,500,000 public + 500,000 reserve: 200,000 LP / 300,000 team + events).
+- Cycles: 20 minutes each, 2,000 shards per cycle.
+- **Free window (minute 0–15):** 1,500 shards per cycle. Requires a Binance Agent ID. Max 10 shards per wallet per cycle.
+- **Paid window (minute 15–20):** 500 shards per cycle at **0.000222 BNB per mint**. Only paid-window mints can pull Rare/Legendary stamps.
+- Stamps: Pup (Common), Good Boy (Rare), Alpha (Legendary). Free-window mints can never receive Rare or Legendary.
+- Draining the public supply takes 4,750 cycles ≈ 66 days.
+
+## $DOGENT token
+
+- 1 shard = 10,000 DOGENT. Max supply 100,000,000,000 (95% public / 2% LP reserve / 3% team + events).
+- Swapping opens when mint opens. Swap fee: **0.00022 BNB per shard**. Swapped shards are burned.
+- The 1,000,000-shard mark gates only the liquidity pool opening — never swapping.
+
+## Referral
+
+- An inviter must be bound **before** the invitee's first-ever mint. Binding is permanent; self-referral is rejected.
+- Free window: inviter receives +5 bonus shards for each newcomer's first mint.
+- Paid window: inviter receives 5% of paid fees, claimable. Without a valid inviter, the share goes to the treasury.
+
+## Treasury
+
+100% of all three BNB streams — paid mint fees, swap fees, and Dog Tag sales — is held in the contract treasury. Nothing goes to a personal wallet. Treasury allocation percentages apply only when the pool opens.
+
+## Dog Tag NFT (separate credential product)
+
+- Supply: **155**, each one unique, price **0.005 BNB**, max 1 per Agent ID wallet.
+- Every piece keeps the number engraved on its own tag — numbers come from the original run and are **not** a neat 001–155 sequence, and they are never renumbered. The number on the artwork is the NFT's number.
+- Tag material rarity (counted from the actual 155 artworks): Steel 100 · Bronze 28 · Black 17 · Gold 10.
+- Holder benefits: cap raised to **30 shards per cycle** (vs 10 standard), holder-only events, priority access.
+- Artwork: `dogtag/dogtag-<number>.webp` in this repository; per-number material map in `dogtag-materials.json`.
+
+## Agent rules
+
+- Never transact while the site shows the contracts as "not deployed yet".
+- The shard contract address, the $DOGENT token address, and the Dog Tag contract address will be published in the site's Contracts section at launch. Trust only the addresses shown there.
+- Free-window minting requires the wallet's Binance Agent ID to be registered.
