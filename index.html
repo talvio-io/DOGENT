@@ -1677,6 +1677,20 @@ and at the last cycle — 1 = 10,000, always.</pre>
         ].join("\n");
       }
 
+      function refreshMintStats() {
+        rpcRead(CONFIG.contractAddress, SEL.totalMinted).then(function (hex) {
+          CONFIG.minted = Number(BigInt(hex));
+          $("mintedNow").textContent = fmt(CONFIG.minted);
+          $("mintBar").style.width = (CONFIG.publicSupply ? (CONFIG.minted / CONFIG.publicSupply) * 100 : 0) + "%";
+          $("nextSerial").textContent = "D°" + String(CONFIG.minted + 1).padStart(7, "0");
+        }).catch(function () {});
+        if (state.wallet) {
+          rpcRead(CONFIG.contractAddress, SEL.shardBalance + encAddr(state.wallet)).then(function (hex) {
+            $("statYours").textContent = fmt(Number(BigInt(hex)));
+          }).catch(function () {});
+        }
+      }
+
       function renderPanel() {
         var L = lane();
         $("mintedNow").textContent = fmt(CONFIG.minted);
@@ -2066,6 +2080,8 @@ and at the last cycle — 1 = 10,000, always.</pre>
         state.lane = cycleInfo().free ? "scout" : "hunter";
         lastPhase = cycleInfo().free ? "free" : "paid";
         renderPanel();
+        refreshMintStats();
+        setInterval(refreshMintStats, 20000);
         tickCycle();
         setInterval(tickCycle, 500);
 
@@ -2108,7 +2124,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
           var value = state.lane === "scout" ? 0n : 222000000000000n;
           sendTx(CONFIG.contractAddress, data, value).then(function () {
             setStatus(window.L ? window.L("Minted " + state.qty + " shard(s) this cycle. They unlock 10 minutes after this cycle closes.", "本轮已铸造 " + state.qty + " 枚碎片。它们将在本轮结束后10分钟解锁。") : "Minted " + state.qty + " shard(s) this cycle. They unlock 10 minutes after this cycle closes.", "ok");
-            setTimeout(function () { renderDashboard(); renderTrack(); }, 3000);
+            setTimeout(function () { renderDashboard(); renderTrack(); refreshMintStats(); }, 3000);
           }).catch(function (e) { setStatus(txFail(e), "err"); }).finally(function () { btn.disabled = false; renderMintBtn(); });
         });
         $("copyPromptBtn").addEventListener("click", function () { copyText(agentPromptText(), "Agent prompt copied"); });
