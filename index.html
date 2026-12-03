@@ -442,10 +442,12 @@
           <a href="#quickstart">Quickstart</a>
           <a href="#tiers">Tags</a>
           <a href="#token">Token</a>
+              <a href="#tokenomics">Tokenomics</a>
           <a href="#referral">Referral</a>
           <a href="#dogtag">Dog Tag NFT</a>
           <a href="#board">Board</a>
           <a href="#faq">FAQ</a>
+              <a href="whitepaper.html">Whitepaper</a>
         </nav>
         <div class="topbar-right">
           <button class="btn btn-gold small" id="connectBtnTop" type="button">Connect wallet</button>
@@ -796,6 +798,79 @@ and at the last cycle — 1 = 10,000, always.</pre>
         </div>
       </section>
 
+      <!-- ============ TOKENOMICS ============ -->
+      <section id="tokenomics">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Tokenomics</p>
+            <h2>Every number, on one page — nothing off-book</h2>
+            <p>$DOGENT has a hard cap and exactly one way into existence: a shard swap. There is no pre-mint, no inflation switch and no second mint. If a number is not on this page, it does not exist.</p>
+          </div>
+          <div class="stat-cards">
+            <div class="stat-card hot">
+              <div class="lbl">Max supply — hard cap</div>
+              <div class="big">100,000,000,000 DOGENT</div>
+            </div>
+            <div class="stat-card">
+              <div class="lbl">Locked swap rate</div>
+              <div class="big">1 shard = 10,000 DOGENT</div>
+            </div>
+            <div class="stat-card">
+              <div class="lbl">Total shards</div>
+              <div class="big">10,000,000</div>
+            </div>
+            <div class="stat-card">
+              <div class="lbl">Swap fee</div>
+              <div class="big">0.00022 BNB / shard</div>
+            </div>
+          </div>
+          <table class="rarity-table">
+            <thead>
+              <tr><th scope="col">Allocation</th><th scope="col" class="n">Shards</th><th scope="col" class="n">DOGENT</th><th scope="col" class="n">Share</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Public — minted in the cycles</td><td class="n">9,500,000</td><td class="n">95,000,000,000</td><td class="n">95%</td></tr>
+              <tr><td>Liquidity pool reserve</td><td class="n">200,000</td><td class="n">2,000,000,000</td><td class="n">2%</td></tr>
+              <tr><td>Team + events</td><td class="n">300,000</td><td class="n">3,000,000,000</td><td class="n">3%</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>Total — the cap can never be passed</td><td class="n">10,000,000</td><td class="n">100,000,000,000</td><td class="n">100%</td></tr>
+            </tfoot>
+          </table>
+          <div style="display:flex; height:14px; border-radius:7px; overflow:hidden; margin:14px 0 6px; border:1px solid var(--line);">
+            <div style="width:95%; background:var(--gold);"></div>
+            <div style="width:2%; background:#8b929e;"></div>
+            <div style="width:3%; background:#3a3f47;"></div>
+          </div>
+          <p style="color:var(--muted); font-size:13.5px; margin:0 0 18px;">Public 95% · LP reserve 2% · Team + events 3%</p>
+          <table class="rarity-table">
+            <thead>
+              <tr><th scope="col">Fee</th><th scope="col" class="n">Amount</th><th scope="col">Goes to</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Paid-window mint</td><td class="n">0.000222 BNB / mint</td><td>Contract treasury (5% to a valid inviter)</td></tr>
+              <tr><td>Shard swap</td><td class="n">0.00022 BNB / shard</td><td>Contract treasury</td></tr>
+              <tr><td>Dog Tag NFT</td><td class="n">0.005 BNB / tag</td><td>Contract treasury</td></tr>
+              <tr><td>Free-window mint</td><td class="n">0 BNB</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p style="color:var(--muted); font-size:14.5px; margin:16px 0 0; max-width:72ch;"><strong style="color:var(--ink-2)">Treasury rule.</strong> 100% of all three BNB streams — paid mints, swap fees and Dog Tag sales — is held in the contract treasury. Nothing is routed to a personal wallet. When the 1,000,000th shard is swapped, the pool opens: 80% of the treasury balance goes to the liquidity pool and 20% stays as the treasury reserve, and the tokens issued against those shards pair with the pool's BNB.</p>
+          <p style="color:var(--muted); font-size:14.5px; margin:12px 0 0; max-width:72ch;"><strong style="color:var(--ink-2)">Burn rule.</strong> Every shard that is swapped is burned in the same transaction. Shards only ever leave circulation; the claim rate never changes — 1 shard = 10,000 DOGENT at the first cycle and at the last.</p>
+        </div>
+      </section>
+
+      <!-- ============ WHITEPAPER ============ -->
+      <section id="whitepaper">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Whitepaper</p>
+            <h2>The full paper — how DOGENT works, end to end</h2>
+            <p>The whitepaper covers the shard system, the 20-minute cycles, stamp rarity, the token and its tokenomics, referral, the treasury, the Dog Tag NFT, the roadmap and the risks — in one document, with the same numbers as this page.</p>
+          </div>
+          <p style="margin:0;"><a href="whitepaper.html" style="display:inline-block; background:var(--gold); color:var(--gold-ink); font-weight:700; padding:13px 26px; border-radius:10px; text-decoration:none;">Read the whitepaper</a></p>
+        </div>
+      </section>
+
       <!-- ============ REFERRAL ============ -->
       <section id="referral">
         <div class="wrap">
@@ -1058,6 +1133,27 @@ and at the last cycle — 1 = 10,000, always.</pre>
               <summary>What exactly do I receive?</summary>
               <p>One DOGENT tag NFT per mint: a numbered dog tag shard with a serial (#0000001–#10000000), one of three stamps — Pup, Good Boy, or Alpha — and your wallet recorded as its first owner.</p>
             </details>
+            <details class="faq-item">
+              <summary>What are the tokenomics of $DOGENT?</summary>
+              <p>A hard cap of 100,000,000,000 DOGENT, issued only against shards at a locked rate of 1 shard = 10,000 DOGENT. The split follows the shards: 95% public, 2% liquidity pool reserve, 3% team + events. Every fee and the full table are in the <a href="#tokenomics">Tokenomics</a> section.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Where can I read the whitepaper?</summary>
+              <p>Here: <a href="whitepaper.html">the DOGENT whitepaper</a>. It documents the shard system, cycles, rarity, tokenomics, referral, treasury, the Dog Tag NFT, the roadmap and the risks, with the same numbers as this page.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can more $DOGENT be created later?</summary>
+              <p>No. Tokens come into existence only when a shard is swapped, shards are fixed at 10,000,000, and every swapped shard is burned. If every shard is swapped, exactly 100 billion DOGENT exist — and not one more. No shard swapped, no token issued.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What happens to my shards when I swap them?</summary>
+              <p>They are burned in the same transaction that issues your tokens. The rate never changes — 1 shard = 10,000 DOGENT — so holding shards keeps the same claim for as long as you hold them.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why is my Dog Tag's number not between #001 and #155?</summary>
+              <p>Because every Dog Tag keeps the number engraved on its own tag from the original run — numbers are never renumbered, so the 155-piece collection is not a neat sequence. The number on the artwork is the NFT's number. Tag materials were counted from the actual artworks: Steel 100 · Bronze 28 · Black 17 · Gold 10.</p>
+            </details>
+
           </div>
         </div>
       </section>

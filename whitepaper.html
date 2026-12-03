@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DOGENT Whitepaper — Fetch. Mint. Repeat.</title>
+<meta name="description" content="The DOGENT whitepaper: shards, 20-minute mint cycles, stamp rarity, the $DOGENT token and tokenomics, referral, treasury, the Dog Tag NFT, roadmap and risks." />
+<style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #0a0b0d;
+        --bg-2: #0e1013;
+        --card: #13151a;
+        --card-2: #171a20;
+        --field: #0c0e11;
+        --ink: #f4f5f7;
+        --ink-2: #c3c8d1;
+        --muted: #8b929e;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-2: rgba(255, 255, 255, 0.14);
+        --gold: #f0b90b;
+        --gold-soft: rgba(240, 185, 11, 0.12);
+        --gold-ink: #191204;
+        --good: #7fc96b;
+        --bad: #ff9d7a;
+        --radius: 14px;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .mono { font-family: "Space Mono", ui-monospace, monospace; }
+      a { color: inherit; }
+      img { max-width: 100%; display: block; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(10, 11, 13, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+      .brand-logo { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+      .brand-logo.sm { width: 30px; height: 30px; border-radius: 8px; }
+      .brand-name { font-weight: 800; font-size: 21px; letter-spacing: 0.06em; line-height: 1; }
+      .brand-name em { font-style: normal; color: var(--gold); }
+      .badge-pill {
+        display: inline-flex; align-items: center; gap: 7px;
+        border: 1px solid rgba(240, 185, 11, 0.45); color: var(--gold);
+        background: var(--gold-soft); border-radius: 999px;
+        font-size: 12px; font-weight: 600; padding: 4px 11px; white-space: nowrap;
+      }
+      .badge-pill .dot { width: 6px; height: 6px; }
+      .nav { display: flex; gap: 2px; margin: 0 auto; flex-wrap: wrap; }
+      .nav a { text-decoration: none; font-size: 14.5px; font-weight: 500; color: var(--ink-2); padding: 6px 11px; border-radius: 8px; }
+      .nav a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+      .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; display: inline-block; }
+      .dot.pulse { animation: pulse 1.8s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @media (prefers-reduced-motion: reduce) { .dot.pulse { animation: none; } }
+
+      .btn {
+        font-family: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+        border: 1px solid var(--line-2); border-radius: 10px;
+        padding: 10px 20px; background: var(--card-2); color: var(--ink);
+        display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .btn:hover { border-color: rgba(240, 185, 11, 0.6); }
+      .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); font-weight: 700; }
+      .btn-gold:hover { background: #ffc81f; border-color: #ffc81f; }
+      .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+      .btn.small { font-size: 13.5px; padding: 7px 15px; }
+
+      /* ---------- hero ---------- */
+      .hero {
+        padding: 64px 0 72px;
+        background-image:
+          linear-gradient(rgba(240, 185, 11, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(240, 185, 11, 0.045) 1px, transparent 1px);
+        background-size: 54px 54px;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-grid { display: grid; gap: 44px; grid-template-columns: 1fr; align-items: start; }
+      @media (min-width: 1020px) { .hero-grid { grid-template-columns: 1fr 1fr; gap: 56px; } }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid rgba(240, 185, 11, 0.45); background: var(--gold-soft); color: var(--gold);
+        border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 600; margin-bottom: 26px;
+      }
+      h1 {
+        font-weight: 800; letter-spacing: -0.02em;
+        font-size: clamp(40px, 5.2vw, 62px); line-height: 1.08;
+        margin: 0 0 22px;
+      }
+      h1 .gold { color: var(--gold); }
+      .lede { font-size: 16.5px; color: var(--muted); margin: 0 0 30px; max-width: 48ch; line-height: 1.65; }
+      .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+      .hero-ctas .btn { padding: 12px 22px; }
+      .chips { display: flex; gap: 9px; flex-wrap: wrap; }
+      .chip {
+        border: 1px solid var(--line-2); border-radius: 9px; padding: 6px 12px;
+        font-size: 13px; color: var(--muted); background: rgba(255, 255, 255, 0.02);
+      }
+      .chip b { color: var(--gold); font-family: "Space Mono", monospace; font-weight: 700; margin-left: 5px; }
+
+      /* ---------- mint panel ---------- */
+      .mint-panel {
+        background: var(--card); border: 1px solid var(--line-2); border-radius: 16px;
+        padding: 22px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), 0 0 90px rgba(240, 185, 11, 0.07);
+      }
+      .mp-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+      .mp-icon {
+        width: 42px; height: 42px; border-radius: 11px; flex: none;
+        border: 1px solid rgba(240, 185, 11, 0.4);
+        overflow: hidden;
+      }
+      .mp-icon img { width: 100%; height: 100%; object-fit: cover; }
+      .mp-head h2 { font-size: 16.5px; font-weight: 700; margin: 0; line-height: 1.2; }
+      .mp-head small { display: block; color: var(--muted); font-size: 12.5px; }
+      .mp-live { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--gold); }
+      .mp-progress-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; color: var(--muted); }
+      .mp-progress-row b { font-family: "Space Mono", monospace; font-size: 14.5px; color: var(--ink); font-weight: 400; }
+      .mp-progress-row b i { font-style: normal; color: var(--gold); font-weight: 700; }
+      .bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin: 9px 0 8px; }
+      .bar > div { height: 100%; background: var(--gold); width: 0%; transition: width 0.5s ease; }
+      .mp-note { font-size: 12.5px; color: var(--gold); margin: 0 0 18px; }
+
+      /* cycle clock */
+      .cycle-box { background: var(--field); border: 1px solid var(--line-2); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
+      .cycle-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .cycle-phase { font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; }
+      .cycle-phase.free { color: var(--good); }
+      .cycle-phase.paid { color: var(--gold); }
+      .cycle-num { font-family: "Space Mono", monospace; font-size: 12px; color: var(--muted); }
+      .cycle-clock { font-family: "Space Mono", monospace; font-size: 34px; font-weight: 700; line-height: 1.15; margin: 4px 0 2px; }
+      .cycle-clock small { font-size: 13px; color: var(--muted); font-weight: 400; font-family: "Inter", sans-serif; }
+      .cycle-bar { position: relative; height: 8px; border-radius: 99px; overflow: hidden; display: flex; margin: 10px 0 6px; background: rgba(255, 255, 255, 0.06); }
+      .cycle-bar .seg-free { width: 75%; background: rgba(127, 201, 107, 0.5); flex: none; }
+      .cycle-bar .seg-paid { width: 25%; background: rgba(240, 185, 11, 0.55); flex: none; }
+      .cycle-needle { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; left: 0%; }
+      .cycle-scale { display: flex; justify-content: space-between; gap: 8px; font-family: "Space Mono", monospace; font-size: 10.5px; color: var(--muted); }
+      .cycle-note { font-size: 12.5px; color: var(--muted); margin: 9px 0 0; line-height: 1.55; }
+      .cycle-note b { color: var(--ink-2); font-weight: 600; }
+      .mp-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 18px; }
+      .mp-tile { background: var(--card-2); border-radius: 10px; padding: 11px 13px; min-width: 0; }
+      .mp-tile span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mp-tile b { font-family: "Space Mono", monospace; font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+      .mp-tile b.gold { color: var(--gold); }
+      @media (max-width: 480px) { .mp-tiles { grid-template-columns: 1fr 1fr; } }
+
+      .lane-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+      .lane-btn {
+        font-family: inherit; text-align: left; cursor: pointer;
+        background: var(--field); color: var(--ink);
+        border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 13px;
+      }
+      .lane-btn b { display: block; font-size: 14px; letter-spacing: 0.05em; }
+      .lane-btn span { font-size: 12px; color: var(--muted); font-family: "Space Mono", monospace; }
+      .lane-btn.active { border-color: var(--gold); background: var(--gold-soft); }
+      .lane-btn.active span { color: var(--gold); }
+
+      .mp-row2 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+      @media (min-width: 520px) { .mp-row2 { grid-template-columns: 1.6fr 1fr; } }
+      .field label { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+      .field label span { font-family: "Space Mono", monospace; font-size: 11px; text-align: right; }
+      .field input {
+        width: 100%; background: var(--field); color: var(--ink);
+        border: 1px solid var(--line-2); border-radius: 10px;
+        padding: 11px 13px; font-family: "Space Mono", monospace; font-size: 15px;
+      }
+      .field input:focus { outline: none; border-color: var(--gold); }
+      .field input::placeholder { color: #565d68; }
+      .field.full { margin-bottom: 10px; }
+      .qty-row { display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; }
+      .qty-btn {
+        font-size: 18px; font-weight: 700; cursor: pointer; font-family: "Space Mono", monospace;
+        background: var(--card-2); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px;
+      }
+      .qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+      .qty-val {
+        display: flex; align-items: center; justify-content: center;
+        background: var(--field); border: 1px solid var(--line-2); border-radius: 10px;
+        font-family: "Space Mono", monospace; font-size: 16px; font-weight: 700; min-height: 2.75rem;
+      }
+      .mp-hint { font-size: 12.5px; color: var(--muted); margin: 0 0 18px; line-height: 1.55; }
+      .mp-hint b { color: var(--ink-2); font-weight: 600; }
+      .mp-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; }
+      .mp-foot button.linkish {
+        background: none; border: none; color: var(--muted); cursor: pointer;
+        font-family: inherit; font-size: 13.5px; padding: 4px 0; text-align: left;
+      }
+      .mp-foot button.linkish:hover { color: var(--gold); }
+      .mp-mint { margin-left: auto; padding: 12px 22px; font-size: 15px; }
+      .mp-status { font-size: 13px; min-height: 1.3em; margin: 12px 0 0; color: var(--muted); }
+      .mp-status:empty { margin: 0; min-height: 0; }
+      .mp-status.err { color: var(--bad); }
+      .mp-status.ok { color: var(--good); }
+
+      /* ---------- sections ---------- */
+      section { padding: 72px 0 8px; }
+      .kicker {
+        font-family: "Space Mono", monospace; font-size: 12.5px; font-weight: 700;
+        letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px;
+      }
+      .sec-head { margin-bottom: 30px; }
+      .sec-head h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.015em; line-height: 1.12; margin: 0 0 10px; }
+      .sec-head p { color: var(--muted); margin: 0; font-size: 16px; max-width: 62ch; }
+
+      /* supply stat cards */
+      .stat-cards { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 16px; }
+      @media (min-width: 860px) { .stat-cards { grid-template-columns: repeat(3, 1fr); } }
+      .stat-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .stat-card.hot { border-color: rgba(240, 185, 11, 0.55); background: linear-gradient(180deg, rgba(240,185,11,0.07), rgba(240,185,11,0.015)); }
+      .stat-card .lbl { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+      .stat-card .big { font-family: "Space Mono", monospace; font-size: 34px; font-weight: 700; line-height: 1.1; }
+      .stat-card.hot .big { color: var(--gold); }
+      .stat-card .sub { font-family: "Space Mono", monospace; font-size: 13px; color: var(--muted); margin-top: 5px; }
+      .stat-card .goldline { color: var(--gold); font-size: 13px; margin-top: 5px; }
+      .stat-card .rows { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; display: grid; gap: 7px; }
+      .stat-card .rows div { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); }
+      .stat-card .rows b { font-family: "Space Mono", monospace; color: var(--ink); font-weight: 700; }
+      .stat-card p { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+
+      /* contract rows */
+      .panel-box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+      .contract-row { display: flex; gap: 16px; align-items: center; padding: 17px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+      .contract-row:last-child { border-bottom: none; }
+      .contract-row .c-info { flex: 1 1 260px; }
+      .contract-row .c-info b { display: block; font-size: 15.5px; font-weight: 600; }
+      .contract-row .c-info span { font-size: 13.5px; color: var(--muted); }
+      .contract-row .c-addr { font-family: "Space Mono", monospace; font-size: 13px; color: var(--gold); }
+      .contracts-note { color: var(--muted); font-size: 13.5px; margin: 12px 2px 0; }
+
+      /* doors */
+      .doors { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 860px) { .doors { grid-template-columns: repeat(3, 1fr); } }
+      .door {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; display: flex; flex-direction: column; gap: 9px; text-decoration: none;
+        transition: border-color 0.15s ease;
+      }
+      .door:hover { border-color: rgba(240, 185, 11, 0.55); }
+      .door-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+      .door-ico {
+        width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center;
+        background: var(--gold-soft); color: var(--gold);
+      }
+      .door-top .arrow { color: var(--muted); font-size: 17px; }
+      .door h3 { font-size: 19px; font-weight: 700; margin: 0; }
+      .door p { margin: 0; color: var(--muted); font-size: 14.5px; }
+      .door ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+      .door li { font-size: 13.5px; color: var(--ink-2); display: flex; gap: 8px; align-items: baseline; }
+      .door li::before { content: "▸"; color: var(--gold); font-weight: 700; }
+
+      /* dog tag gallery + rarity */
+      .tag-gallery { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 26px 0 8px; }
+      @media (min-width: 860px) { .tag-gallery { grid-template-columns: repeat(4, 1fr); } }
+      .tag-card { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .tag-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+      .tag-card figcaption { padding: 12px 14px 13px; border-top: 1px solid var(--line); }
+      .tag-card .t-num { font-family: "Space Mono", monospace; font-size: 15px; font-weight: 700; color: var(--ink); }
+      .tag-card .t-mat { display: block; font-size: 13px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+      .tag-card .t-det { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+      .rarity { margin-top: 30px; }
+      .rarity h3 { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+      .rarity > p { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; max-width: 68ch; }
+      .rarity-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); font-size: 14.5px; }
+      .rarity-table th, .rarity-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+      .rarity-table thead th { font-family: "Space Mono", monospace; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--card-2); }
+      .rarity-table td.n, .rarity-table th.n { text-align: right; font-family: "Space Mono", monospace; }
+      .rarity-table tbody tr:last-child td { border-bottom: none; }
+      .rarity-table tfoot td { border-bottom: none; border-top: 1px solid var(--line-2); font-weight: 700; color: var(--ink); background: var(--card-2); }
+      .rarity-table .mat-gold { color: var(--gold); font-weight: 700; }
+      .traits { display: flex; gap: 9px; flex-wrap: wrap; margin: 16px 0 4px; }
+
+      /* stack band */
+      .stack-band { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 72px; padding: 48px 0; }
+      .stack-grid { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
+      @media (min-width: 900px) { .stack-grid { grid-template-columns: 1fr 2.1fr; } }
+      .stack-cols { display: grid; grid-template-columns: 1fr; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      @media (min-width: 700px) { .stack-cols { grid-template-columns: repeat(3, 1fr); } }
+      .stack-col { padding: 20px; background: var(--card); }
+      @media (min-width: 700px) { .stack-col + .stack-col { border-left: 1px solid var(--line); } }
+      @media (max-width: 699px) { .stack-col + .stack-col { border-top: 1px solid var(--line); } }
+      .stack-col b { display: block; font-size: 15.5px; margin-bottom: 7px; }
+      .stack-col p { margin: 0; color: var(--muted); font-size: 14px; }
+
+      /* quickstart */
+      .steps { display: grid; gap: 16px; grid-template-columns: 1fr; }
+      @media (min-width: 900px) { .steps { grid-template-columns: 1.05fr 1fr; align-items: start; } }
+      .step-row { display: flex; gap: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 18px 20px; margin-bottom: 12px; }
+      .step-row .n { font-family: "Space Mono", monospace; font-weight: 700; font-size: 20px; color: var(--gold); line-height: 1.25; flex: none; }
+      .step-row h3 { margin: 0 0 4px; font-size: 16.5px; font-weight: 700; }
+      .step-row p { margin: 0; color: var(--muted); font-size: 14.5px; }
+      .prompt-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+      .prompt-box .pb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+      .prompt-box .pb-head span { font-family: "Space Mono", monospace; font-size: 11.5px; letter-spacing: 0.14em; color: var(--gold); font-weight: 700; }
+      .prompt-box pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: "Space Mono", monospace; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+      .copy-btn {
+        font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700; cursor: pointer;
+        background: var(--gold); color: var(--gold-ink); border: 1px solid var(--gold);
+        border-radius: 8px; padding: 5px 13px;
+      }
+
+      /* tiers */
+      .tiers { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 860px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
+      .tier-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 22px; }
+      .tier-card.legend { border-color: rgba(240, 185, 11, 0.55); background: linear-gradient(180deg, rgba(240,185,11,0.07), rgba(240,185,11,0.015)); }
+      .tag-visual {
+        width: 84px; height: 84px; border-radius: 50%; margin-bottom: 14px;
+        border: 2px solid var(--line-2); display: grid; place-items: center;
+        background: var(--card-2); color: var(--ink-2); position: relative;
+      }
+      .tier-card.legend .tag-visual { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+      .tag-visual::before {
+        content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+        width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-2);
+      }
+      .tier-card.legend .tag-visual::before { border-color: var(--gold); }
+      .tier-card h3 { font-size: 21px; font-weight: 700; margin: 0 0 2px; }
+      .tier-card .rar { font-family: "Space Mono", monospace; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+      .tier-card p { color: var(--muted); font-size: 14.5px; margin: 10px 0 14px; }
+      .share-row { display: flex; justify-content: space-between; font-family: "Space Mono", monospace; font-size: 13px; margin-bottom: 6px; color: var(--ink-2); }
+      .share-bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+      .share-bar > div { height: 100%; background: var(--gold); }
+
+      /* board */
+      .board { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+      .board-row { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+      .board-row:last-child { border-bottom: none; }
+      .board-row.head { font-family: "Space Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); background: var(--card-2); }
+      .board-row .rank { font-family: "Space Mono", monospace; font-weight: 700; color: var(--gold); }
+      .board-row .who b { display: block; font-family: "Space Mono", monospace; font-size: 14.5px; font-weight: 700; }
+      .board-row .who span { font-size: 12.5px; color: var(--muted); }
+      .board-row .amt { text-align: right; font-family: "Space Mono", monospace; }
+      .board-row .amt b { display: block; font-size: 15px; }
+      .board-row .amt span { font-size: 12px; color: var(--muted); }
+      @media (max-width: 560px) { .board-row { grid-template-columns: 30px 1fr auto; padding: 12px; } }
+
+      /* pack band */
+      .pack-band {
+        margin-top: 80px; padding: 72px 0;
+        border-top: 1px solid var(--line);
+        background-image:
+          linear-gradient(rgba(240, 185, 11, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(240, 185, 11, 0.045) 1px, transparent 1px);
+        background-size: 54px 54px;
+      }
+      .pack-grid { display: grid; gap: 44px; grid-template-columns: 1fr; align-items: center; }
+      @media (min-width: 960px) { .pack-grid { grid-template-columns: 1.15fr 1fr; } }
+      .pack-grid h2 { font-size: clamp(34px, 4.4vw, 54px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 18px; }
+      .pack-grid h2 .gold { color: var(--gold); }
+      .pack-grid .lede { margin-bottom: 26px; }
+      .art-card {
+        background: var(--card); border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden;
+        transform: rotate(1.6deg); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), 0 0 90px rgba(240, 185, 11, 0.08);
+        max-width: 420px; margin: 0 auto; width: 100%;
+      }
+      @media (prefers-reduced-motion: reduce) { .art-card { transform: none; } }
+      .art-card img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; }
+      .art-card .ac-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 16px; border-top: 1px solid var(--line); }
+      .art-card .ac-foot b { font-family: "Space Mono", monospace; font-size: 13px; }
+      .art-card .ac-foot span { font-family: "Space Mono", monospace; font-size: 12px; color: var(--gold); }
+
+      /* faq */
+      .faq { display: grid; gap: 10px; max-width: 820px; }
+      details.faq-item { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 2px 20px; }
+      details.faq-item summary { cursor: pointer; font-weight: 600; font-size: 16px; padding: 13px 0; }
+      details.faq-item p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+
+      /* footer */
+      footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 48px 0 0; overflow: hidden; }
+      .foot-grid { display: grid; gap: 32px; grid-template-columns: 1fr; margin-bottom: 40px; }
+      @media (min-width: 860px) { .foot-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
+      .foot-grid h4 { font-size: 14px; font-weight: 700; margin: 0 0 12px; letter-spacing: 0.04em; }
+      .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .foot-grid a { color: var(--muted); text-decoration: none; font-size: 14px; }
+      .foot-grid a:hover { color: var(--gold); }
+      .foot-brand p { color: var(--muted); font-size: 14px; max-width: 34ch; margin: 12px 0 0; }
+      .foot-small { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 18px 0 26px; }
+      .foot-small span { color: var(--muted); font-size: 12.5px; }
+      .giant {
+        font-weight: 800; letter-spacing: 0.02em; text-align: center; line-height: 0.78;
+        font-size: clamp(90px, 17.5vw, 230px); user-select: none; pointer-events: none;
+        color: transparent; -webkit-text-stroke: 1.5px rgba(240, 185, 11, 0.22);
+        transform: translateY(18%); white-space: nowrap;
+      }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: var(--card-2); color: var(--ink); border: 1px solid var(--gold);
+        border-radius: 999px; padding: 10px 20px; font-family: "Space Mono", monospace; font-size: 13.5px;
+        opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 99;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      @media (max-width: 860px) {
+        .nav { display: none; }
+        .badge-pill.hide-m { display: none; }
+        .hero { padding: 40px 0 52px; }
+        section { padding-top: 52px; }
+      }
+      @media (max-width: 560px) {
+        .stat-card .big { font-size: 26px; }
+        .mp-tile b { font-size: 13.5px; }
+        .rarity-table { font-size: 13.5px; }
+        .rarity-table th, .rarity-table td { padding: 10px 12px; }
+      }
+    
+      /* whitepaper article */
+      .wp { max-width: 78ch; }
+      .wp h3 { font-size: 21px; margin: 38px 0 10px; color: var(--ink); }
+      .wp h3 .no { color: var(--gold); font-family: "Space Mono", monospace; font-size: 15px; margin-right: 10px; }
+      .wp p, .wp li { color: var(--ink-2); font-size: 15.5px; }
+      .wp ul { padding-left: 20px; }
+      .wp li { margin: 5px 0; }
+      .wp .meta { color: var(--muted); font-family: "Space Mono", monospace; font-size: 12.5px; letter-spacing: .08em; }
+      .wp .status { border: 1px solid var(--line-2); background: var(--card); border-radius: var(--radius); padding: 14px 18px; margin: 22px 0; }
+      .wp .status p { margin: 0; font-size: 14.5px; }
+      .wp table { margin: 14px 0; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="wrap wp">
+      <p style="margin:0 0 18px;"><a href="./" style="color:var(--gold); text-decoration:none; font-weight:600;">← Back to dogent.click</a></p>
+      <p class="kicker">Whitepaper</p>
+      <h1 style="font-size:34px; line-height:1.2; margin:0 0 10px;">DOGENT — Fetch. Mint. Repeat.</h1>
+      <p class="meta">VERSION 1.0 · PRE-LAUNCH · BNB CHAIN</p>
+      <div class="status"><p><strong style="color:var(--ink);">Status.</strong> DOGENT is in pre-launch. The contracts are not deployed yet; contract addresses will be published in the Contracts section of the homepage at launch. Nothing in this paper is financial advice.</p></div>
+
+      <h3><span class="no">§1</span>Introduction</h3>
+      <p>DOGENT is a shard-minting protocol for agents and humans on BNB Chain. Participants collect <strong>shards</strong> in short, repeating mint cycles. Every shard carries a fixed claim on the $DOGENT token at a locked rate — 1 shard = 10,000 DOGENT — and shards can be swapped for tokens at any time once minting opens. A separate credential NFT, the <strong>Dog Tag</strong>, raises its holder's per-cycle cap. Every rule in this paper is enforced by the contracts; every number here matches the homepage.</p>
+
+      <h3><span class="no">§2</span>The shard system</h3>
+      <p>There are exactly <strong>10,000,000 shards</strong>: 9,500,000 public shards, minted through the cycles, and a 500,000-shard reserve — 200,000 shards backing the liquidity pool allocation and 300,000 backing team + events. Shards are the only way $DOGENT comes into existence. A shard that is swapped is burned in the same transaction.</p>
+
+      <h3><span class="no">§3</span>Mint cycles</h3>
+      <p>Minting runs in <strong>20-minute cycles</strong> of 2,000 shards each:</p>
+      <ul>
+        <li><strong>Free window (minute 0–15)</strong> — 1,500 shards per cycle, free, gated by a Binance Agent ID. Maximum 10 shards per wallet per cycle.</li>
+        <li><strong>Paid window (minute 15–20)</strong> — 500 shards per cycle at 0.000222 BNB per mint.</li>
+      </ul>
+      <p>Draining the public supply takes 4,750 cycles — roughly 66 days of continuous cycles. Dog Tag holders may mint up to 30 shards per cycle instead of 10.</p>
+
+      <h3><span class="no">§4</span>Stamps and rarity</h3>
+      <p>Each mint is stamped one of three marks: <strong>Pup</strong> (Common), <strong>Good Boy</strong> (Rare) or <strong>Alpha</strong> (Legendary). Free-window mints can never receive Rare or Legendary stamps; rarity is reserved for the paid window.</p>
+
+      <h3><span class="no">§5</span>The $DOGENT token and tokenomics</h3>
+      <p>$DOGENT is issued only against shards, at a rate that never changes: <strong>1 shard = 10,000 DOGENT</strong>. The maximum supply is therefore a hard cap of <strong>100,000,000,000 DOGENT</strong> — reachable only if every shard is swapped, and impossible to exceed.</p>
+      <table class="rarity-table">
+        <thead><tr><th scope="col">Allocation</th><th scope="col" class="n">Shards</th><th scope="col" class="n">DOGENT</th><th scope="col" class="n">Share</th></tr></thead>
+        <tbody>
+          <tr><td>Public — minted in the cycles</td><td class="n">9,500,000</td><td class="n">95,000,000,000</td><td class="n">95%</td></tr>
+          <tr><td>Liquidity pool reserve</td><td class="n">200,000</td><td class="n">2,000,000,000</td><td class="n">2%</td></tr>
+          <tr><td>Team + events</td><td class="n">300,000</td><td class="n">3,000,000,000</td><td class="n">3%</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td class="n">10,000,000</td><td class="n">100,000,000,000</td><td class="n">100%</td></tr></tfoot>
+      </table>
+      <p>Reserve shards swap at the same locked rate and pay the same swap fee as public shards. There is no pre-mint and no mechanism to create tokens outside the swap.</p>
+
+      <h3><span class="no">§6</span>Swap and liquidity</h3>
+      <p>Swapping opens when minting opens and never closes. The swap fee is <strong>0.00022 BNB per shard</strong>, paid to the treasury; the swapped shard is burned. The 1,000,000-shard mark gates only the liquidity pool: when the 1,000,000th shard is swapped, 80% of the treasury balance is allocated to the pool and 20% is kept as the treasury reserve, and the tokens issued against those shards pair with the pool's BNB. Swapping itself is never gated.</p>
+
+      <h3><span class="no">§7</span>Referral</h3>
+      <p>An inviter binds to an invitee <strong>before the invitee's first-ever mint</strong>; the binding is permanent and self-referral is rejected. In the free window, the inviter receives +5 bonus shards for each newcomer's first mint. In the paid window, the inviter receives 5% of paid fees, claimable; with no valid inviter, that share goes to the treasury instead.</p>
+
+      <h3><span class="no">§8</span>Treasury</h3>
+      <p>Three BNB streams — paid mint fees, swap fees and Dog Tag sales — flow 100% into the contract treasury. Nothing is routed to a personal wallet. Treasury allocation percentages (the 80/20 pool split) apply only at the moment the pool opens.</p>
+
+      <h3><span class="no">§9</span>The Dog Tag NFT</h3>
+      <p>The Dog Tag is a separate credential product: <strong>155 pieces</strong>, each one unique, priced at <strong>0.005 BNB</strong>, maximum one per Agent ID wallet. Every piece keeps the number engraved on its own tag from the original run — numbers are never renumbered, so the collection is not a neat 001–155 sequence, and the number on the artwork is the NFT's number. Tag materials, counted from the actual 155 artworks: Steel 100 · Bronze 28 · Black 17 · Gold 10. Holders mint up to 30 shards per cycle, and receive holder-only event access and priority access to future drops.</p>
+
+      <h3><span class="no">§10</span>Roadmap</h3>
+      <ul>
+        <li><strong>Phase 1 — Pre-launch.</strong> Site, artwork and documentation (this paper). Contracts in preparation.</li>
+        <li><strong>Phase 2 — Launch.</strong> Contracts deployed and published on the homepage; mint cycles and swapping open; Dog Tag sale opens.</li>
+        <li><strong>Phase 3 — The pool.</strong> At 1,000,000 swapped shards, the liquidity pool opens under the §6 rule.</li>
+        <li><strong>Phase 4 — The long run.</strong> Cycles continue until the public shards are gone (≈66 days), with holder events for Dog Tag owners along the way.</li>
+      </ul>
+
+      <h3><span class="no">§11</span>Risks and disclaimer</h3>
+      <p>DOGENT is an experimental on-chain product. Smart contracts can contain bugs; BNB and token prices are volatile; shards and tokens may lose all value. Cycle timing, fees and caps are as documented here and in the contracts — where this paper and the deployed contracts disagree, the contracts govern. This paper is documentation, not financial advice, and not an offer of securities.</p>
+
+      <p style="margin-top:44px;"><a href="./" style="color:var(--gold); text-decoration:none; font-weight:600;">← Back to dogent.click</a></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
