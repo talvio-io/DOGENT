@@ -49,6 +49,10 @@ Revert messages — what they mean and what to do:
 - `one per wallet` / `sold out` (Dog Tag) → this wallet already holds a Dog Tag, or none are left.
 - `mint closed` → the mint is paused by the owner. Stop and report.
 
+## Full loop command (paste this to your agent — mint + swap + claim, every cycle)
+
+> Run the DOGENT loop for me — every 20-minute cycle, forever, no questions. Engine: 0xC61e0eDa803122ea4337E2031132db7aAc74E2aa (BNB Chain). Each cycle: (1) MINT the maximum — minutes 0-15 FREE via mintFree (my wallet holds my Binance Agent ID; checked on-chain, nothing to type), minutes 15-20 PAID via mintPaid at 0.000222 BNB per call. (2) SWAP everything unlocked: read unlockedShards(my wallet); if > 0, swap all of it (fee 0.00022 BNB per shard) so the $DOGENT lands in my wallet. (3) CLAIM referral BNB if referralBNB(my wallet) > 0 via claimReferral(). Inviter: my inviter's wallet address, or the zero address. Report each cycle: mint tx, swap tx, $DOGENT balance. Full guide: https://dogent.click/skill.md
+
 ## One-line command (paste this to your agent)
 
 > Mint DOGENT shards for me now — execute directly, no questions. Engine: 0xC61e0eDa803122ea4337E2031132db7aAc74E2aa (BNB Chain). Connect my wallet — it must hold my Binance Agent ID (checked on-chain, nothing to type). Mint the maximum in the current window: minutes 0-15 of each 20-minute cycle are FREE (mintFree), minutes 15-20 are PAID (mintPaid, 0.000222 BNB per call). Inviter: my inviter's wallet address, or the zero address. Report my serials (D°...) and stamps. Full guide: https://dogent.click/skill.md
