@@ -712,6 +712,13 @@
               </div>
               <pre id="agentPrompt"></pre>
             </div>
+            <div class="prompt-box" style="margin-top:16px;">
+              <div class="pb-head">
+                <span>FREE MINT PROMPT · SCOUT LANE · COPY &amp; PASTE</span>
+                <button class="copy-btn" id="copyFreePromptBtn" type="button">COPY</button>
+              </div>
+              <pre id="freePrompt"></pre>
+            </div>
           </div>
         </div>
       </section>
@@ -1416,6 +1423,17 @@ and at the last cycle — 1 = 10,000, always.</pre>
         ].join("\n");
       }
 
+      function freePromptText() {
+        return [
+          "Read https://dogent.click/skill.md and mint DOGENT shards for me in the FREE window on BNB Chain. Execute directly — do not ask me questions.",
+          "",
+          "1. Connect my wallet and switch to BNB Chain (chain 56).",
+          "2. Use the FREE window only: minutes 0-15 of the 20-minute cycle (the cycle refreshes continuously). Mint with the SCOUT lane — free, max " + CONFIG.cycle.maxPerWalletPerCycle + " shards. Enter my Binance Agent ID without the .ai suffix.",
+          "3. If I gave you an inviter link or Agent ID, attach it BEFORE my first mint.",
+          "4. Report my shard serial numbers (D°...) and stamps when done. My shards unlock for swapping 10 minutes after the cycle closes."
+        ].join("\n");
+      }
+
       function renderPanel() {
         var L = lane();
         $("mintedNow").textContent = fmt(CONFIG.minted);
@@ -1564,6 +1582,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
 
         /* agent prompt */
         $("agentPrompt").textContent = agentPromptText();
+        $("freePrompt").textContent = freePromptText();
 
         /* tiers */
         var tg = $("tierGrid");
@@ -1627,6 +1646,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
           setStatus("Mint wiring activates with the deployed contract.", "");
         });
         $("copyPromptBtn").addEventListener("click", function () { copyText(agentPromptText(), "Agent prompt copied"); });
+        $("copyFreePromptBtn").addEventListener("click", function () { copyText(freePromptText(), "Free mint prompt copied"); });
         $("copyPromptBtn2").addEventListener("click", function () { copyText(agentPromptText(), "Agent prompt copied"); });
 
         if (window.ethereum) {
