@@ -343,17 +343,16 @@
       @media (min-width: 860px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
       .tier-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 22px; }
       .tier-card.legend { border-color: rgba(240, 185, 11, 0.55); background: linear-gradient(180deg, rgba(240,185,11,0.07), rgba(240,185,11,0.015)); }
-      .tag-visual {
-        width: 84px; height: 84px; border-radius: 50%; margin-bottom: 14px;
-        border: 2px solid var(--line-2); display: grid; place-items: center;
-        background: var(--card-2); color: var(--ink-2); position: relative;
-      }
-      .tier-card.legend .tag-visual { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
-      .tag-visual::before {
-        content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-        width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-2);
-      }
-      .tier-card.legend .tag-visual::before { border-color: var(--gold); }
+      .tier-card { transition: transform 0.25s ease, border-color 0.25s ease; }
+      .tier-card:hover { transform: translateY(-3px); }
+      .tier-card.rare { border-color: rgba(207, 154, 82, 0.45); background: linear-gradient(180deg, rgba(207,154,82,0.06), rgba(207,154,82,0.012)); }
+      .tag-visual { width: 118px; height: 118px; margin-bottom: 16px; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)); }
+      .tag-visual svg { width: 118px; height: 118px; display: block; }
+      .tier-card.rare .tag-visual { filter: drop-shadow(0 6px 16px rgba(207,154,82,0.30)); }
+      .tier-card.legend .tag-visual { animation: medalGlow 5s ease-in-out infinite alternate; }
+      @keyframes medalGlow { from { filter: drop-shadow(0 6px 14px rgba(240,185,11,0.22)); } to { filter: drop-shadow(0 6px 24px rgba(240,185,11,0.48)); } }
+      .tier-card.rare .share-bar > div { background: #cf9a52; }
+      .tier-card:not(.rare):not(.legend) .share-bar > div { background: #aeb8c2; }
       .tier-card h3 { font-size: 21px; font-weight: 700; margin: 0 0 2px; }
       .tier-card .rar { font-family: "Space Mono", monospace; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
       .tier-card p { color: var(--muted); font-size: 14.5px; margin: 10px 0 14px; }
@@ -1912,13 +1911,35 @@ and at the last cycle — 1 = 10,000, always.</pre>
         $("nftPrompt").textContent = nftPromptText();
 
         /* tiers */
+        /* tier medallions — engraved metal tags, one metal per rarity */
+        function medalSVG(t) {
+          var slug = t.name.toLowerCase().replace(/\s+/g, "");
+          var stops = t.rarity === "Legendary"
+            ? '<stop offset="0" stop-color="#ffedb0"/><stop offset="0.55" stop-color="#f5c542"/><stop offset="1" stop-color="#b97f06"/>'
+            : t.rarity === "Rare"
+            ? '<stop offset="0" stop-color="#f6cf9a"/><stop offset="0.55" stop-color="#cf9a52"/><stop offset="1" stop-color="#8f6127"/>'
+            : '<stop offset="0" stop-color="#e8edf2"/><stop offset="0.55" stop-color="#aeb8c2"/><stop offset="1" stop-color="#77828e"/>';
+          var phrase = ("· " + t.name + " · " + t.rarity + " · " + fmt(t.count) + " shards ").toUpperCase();
+          var paw = '<circle cx="15" cy="17" r="3.4"/><circle cx="25" cy="17" r="3.4"/><circle cx="10.5" cy="23" r="3"/><circle cx="29.5" cy="23" r="3"/><ellipse cx="20" cy="27" rx="5.4" ry="4.4"/>';
+          return '<svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true">'
+            + '<defs><radialGradient id="mg-' + slug + '" cx="0.38" cy="0.32" r="0.95">' + stops + '</radialGradient>'
+            + '<path id="rp-' + slug + '" d="M 60,12 a 48,48 0 1,1 -0.01,0"/></defs>'
+            + '<circle cx="60" cy="60" r="58" fill="url(#mg-' + slug + ')" stroke="rgba(0,0,0,0.45)" stroke-width="1.5"/>'
+            + '<circle cx="60" cy="60" r="43" fill="none" stroke="rgba(0,0,0,0.30)" stroke-width="1.2"/>'
+            + '<circle cx="60" cy="60" r="42" fill="rgba(255,255,255,0.07)"/>'
+            + '<text transform="rotate(12 60 60)" font-family="Space Mono, monospace" font-size="8.5" font-weight="700" letter-spacing="1.6" fill="rgba(24,18,4,0.62)"><textPath href="#rp-' + slug + '">' + phrase + phrase + phrase + '</textPath></text>'
+            + '<g transform="translate(30,26) scale(1.5)"><g fill="rgba(255,255,255,0.30)" transform="translate(0,1)">' + paw + '</g><g fill="rgba(24,18,4,0.78)">' + paw + '</g></g>'
+            + '<circle cx="60" cy="12" r="5.5" fill="#0b0d10" stroke="rgba(0,0,0,0.5)" stroke-width="1.5"/>'
+            + '</svg>';
+        }
+
         var tg = $("tierGrid");
         CONFIG.tiers.forEach(function (t) {
           var pct = Math.round((t.count / CONFIG.supply) * 100);
           var card = document.createElement("article");
-          card.className = "tier-card" + (t.rarity === "Legendary" ? " legend" : "");
+          card.className = "tier-card" + (t.rarity === "Legendary" ? " legend" : t.rarity === "Rare" ? " rare" : "");
           card.innerHTML =
-            '<div class="tag-visual"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="17" r="3.4" fill="currentColor"/><circle cx="25" cy="17" r="3.4" fill="currentColor"/><circle cx="10.5" cy="23" r="3" fill="currentColor"/><circle cx="29.5" cy="23" r="3" fill="currentColor"/><ellipse cx="20" cy="27" rx="5.4" ry="4.4" fill="currentColor"/></svg></div>' +
+            '<div class="tag-visual">' + medalSVG(t) + '</div>' +
             "<h3>" + t.name + "</h3>" +
             '<span class="rar">' + t.rarity + "</span>" +
             "<p>" + t.blurb + "</p>" +
