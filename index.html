@@ -1654,25 +1654,26 @@ and at the last cycle — 1 = 10,000, always.</pre>
 
       function agentPromptText() {
         return [
-          "Read https://dogent.click/skill.md and follow it to mint DOGENT shards for me on BNB Chain. Execute directly — do not ask me questions.",
+          "Read https://dogent.click/skill.md and follow it to mint DOGENT shards for me on BNB Chain. Execute directly — do not ask me questions. DOGENT is LIVE: the shard engine is " + CONFIG.contractAddress + " and the mint is open.",
           "",
-          "1. Connect my wallet and switch to BNB Chain (chain 56).",
-          "2. Check the live 20-minute cycle window: minutes 0-15 are FREE, minutes 15-20 are PAID.",
-          "3. FREE window: mint with the SCOUT lane — free, max " + CONFIG.cycle.maxPerWalletPerCycle + " shards, enter my Binance Agent ID (no .ai suffix).",
-          "4. PAID window: mint with the HUNTER lane — " + CONFIG.cycle.paidPriceBNB + " BNB per mint, max " + CONFIG.cycle.maxPerWalletPerCycle + " shards, can pull Rare and Legendary stamps.",
-          "5. Mint the maximum allowed in the current window, right now. If I gave you an inviter link or Agent ID, attach it BEFORE my first mint.",
-          "6. When done, report my shard serial numbers (D°...) and stamps."
+          "1. Connect my wallet and switch to BNB Chain (chain 56). My wallet must hold my Binance Agent ID — the contract checks the wallet itself; there is nothing to type and no form to fill.",
+          "2. Check the live 20-minute cycle window (anchored to Unix time, refreshes continuously): minutes 0-15 are FREE, minutes 15-20 are PAID.",
+          "3. FREE window: call mintFree(qty, inviter) on the engine — free, max " + CONFIG.cycle.maxPerWalletPerCycle + " shards per wallet per cycle (30 if my wallet holds a Dog Tag). The free window only ever stamps Pup.",
+          "4. PAID window: call mintPaid(qty, inviter) on the engine with exactly " + CONFIG.cycle.paidPriceBNB + " BNB per call (flat, any qty up to my cap) — only this window can pull Rare and Legendary stamps.",
+          "5. Mint the maximum allowed in the current window, right now. The inviter is a WALLET ADDRESS (0x...), never an Agent ID name: if I gave you an inviter address or a dogent.click/?ref= link, pass that address — it must be attached BEFORE my first-ever mint. If I gave you none, pass the zero address.",
+          "6. When done, report my shard serial numbers (D°...) and stamps. My shards unlock for swapping 10 minutes after the cycle closes — swap(shards) on the engine then pays " + fmt(CONFIG.token.shardRatio) + " $DOGENT per shard to my wallet, fee " + CONFIG.token.swapFeePerShardBNB + " BNB per shard."
         ].join("\n");
       }
 
       function freePromptText() {
         return [
-          "Read https://dogent.click/skill.md and mint DOGENT shards for me in the FREE window on BNB Chain. Execute directly — do not ask me questions.",
+          "Read https://dogent.click/skill.md and mint DOGENT shards for me in the FREE window on BNB Chain. Execute directly — do not ask me questions. DOGENT is LIVE: the shard engine is " + CONFIG.contractAddress + " and the mint is open.",
           "",
-          "1. Connect my wallet and switch to BNB Chain (chain 56).",
-          "2. Use the FREE window only: minutes 0-15 of the 20-minute cycle (the cycle refreshes continuously). Mint with the SCOUT lane — free, max " + CONFIG.cycle.maxPerWalletPerCycle + " shards. Enter my Binance Agent ID without the .ai suffix.",
-          "3. If I gave you an inviter link or Agent ID, attach it BEFORE my first mint.",
-          "4. Report my shard serial numbers (D°...) and stamps when done. My shards unlock for swapping 10 minutes after the cycle closes."
+          "1. Connect my wallet and switch to BNB Chain (chain 56). My wallet must hold my Binance Agent ID — the contract checks the wallet itself; there is nothing to type and no form to fill.",
+          "2. Use the FREE window only: minutes 0-15 of the 20-minute cycle (anchored to Unix time, refreshes continuously). If the paid window is running, wait for the next cycle — do not mint paid.",
+          "3. Call mintFree(qty, inviter) on the engine — free, max " + CONFIG.cycle.maxPerWalletPerCycle + " shards per wallet per cycle (30 if my wallet holds a Dog Tag).",
+          "4. The inviter is a WALLET ADDRESS (0x...), never an Agent ID name: if I gave you an inviter address or a dogent.click/?ref= link, pass that address — it must be attached BEFORE my first-ever mint. If I gave you none, pass the zero address.",
+          "5. Report my shard serial numbers (D°...) and stamps when done. My shards unlock for swapping 10 minutes after the cycle closes."
         ].join("\n");
       }
 
@@ -1810,11 +1811,11 @@ and at the last cycle — 1 = 10,000, always.</pre>
 
       function nftPromptText() {
         return [
-          "Read https://dogent.click/skill.md and mint a DOGENT Dog Tag NFT for me on BNB Chain. Execute directly — do not ask me questions.",
+          "Read https://dogent.click/skill.md and mint a DOGENT Dog Tag NFT for me on BNB Chain. Execute directly — do not ask me questions. The Dog Tag sale is LIVE: the NFT contract is " + CONFIG.nftAddress + ".",
           "",
-          "1. Connect my wallet and switch to BNB Chain (chain 56).",
-          "2. Check the remaining supply first on https://dogent.click/#dogtag (155 total — the minted and left counts are shown there, from dogtag.json). If it is sold out, stop and tell me.",
-          "3. Mint exactly 1 Dog Tag for " + CONFIG.dogTag.priceBNB + " BNB. Max 1 per wallet, and the wallet must be my Binance Agent ID wallet — enter my Agent ID without the .ai suffix if asked.",
+          "1. Connect my wallet and switch to BNB Chain (chain 56). My wallet must hold my Binance Agent ID — the contract checks the wallet itself; there is nothing to type and no form to fill.",
+          "2. Check the remaining supply first: call sold() on the Dog Tag contract (155 total), or read https://dogent.click/#dogtag — the counts there are read live from the contract. If it is sold out, stop and tell me.",
+          "3. Call mint() on the Dog Tag contract with exactly " + CONFIG.dogTag.priceBNB + " BNB. Max 1 per wallet.",
           "4. Report my Dog Tag number (D°...) and its tag material when done."
         ].join("\n");
       }

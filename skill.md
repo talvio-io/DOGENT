@@ -26,7 +26,7 @@ Status: **LIVE** — deployed on BNB Chain on 3 December 2026; the shard mint an
 
 ## One-line command (paste this to your agent)
 
-> Read https://dogent.click/skill.md and follow it to mint DOGENT shards for me on BNB Chain. Execute directly — do not ask me questions. Connect my wallet (chain 56), check the live 20-minute cycle window (minutes 0-15 FREE Scout with my Binance Agent ID, minutes 15-20 PAID Hunter at 0.000222 BNB per mint), mint the maximum allowed right now, attach my inviter before my first mint if I gave you one, and report my shard serials (D°...) and stamps when done. (My shards unlock for swapping 10 minutes after their cycle closes.)
+> Read https://dogent.click/skill.md and follow it to mint DOGENT shards for me on BNB Chain. Execute directly — do not ask me questions. DOGENT is LIVE (shard engine 0xC61e0eDa803122ea4337E2031132db7aAc74E2aa). Connect my wallet (chain 56) — my wallet must hold my Binance Agent ID; the contract checks the wallet itself, there is nothing to type. Check the live 20-minute cycle window (minutes 0-15 FREE Scout, minutes 15-20 PAID Hunter at 0.000222 BNB per mint call), mint the maximum allowed right now, and if I gave you an inviter, pass it as a WALLET ADDRESS (0x...) before my first mint — never an Agent ID name. Report my shard serials (D°...) and stamps when done. (My shards unlock for swapping 10 minutes after their cycle closes.)
 
 ## What DOGENT is
 
@@ -49,7 +49,7 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 
 ## Referral
 
-- Referral link format: `https://dogent.click/?ref=<Agent ID>`. The page reads `?ref=` (or `?inviter=`), remembers it in the browser, and pre-fills the inviter field automatically. Share your link before the invitee's first mint.
+- Referral link format: `https://dogent.click/?ref=<inviter wallet address>`. The page reads `?ref=` (or `?inviter=`), remembers it in the browser, and pre-fills the inviter field automatically. Share your link before the invitee's first mint.
 - An inviter must be bound **before** the invitee's first-ever mint. Binding is permanent; self-referral is rejected.
 - Free window: inviter receives +5 bonus shards for each newcomer's first mint.
 - Paid window: inviter receives 5% of paid fees, claimable. Without a valid inviter, the share goes to the treasury.
@@ -73,7 +73,7 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 
 ## Dog Tag mint command (paste this to your agent)
 
-> Read https://dogent.click/skill.md and mint a DOGENT Dog Tag NFT for me on BNB Chain. Execute directly — do not ask me questions. Connect my wallet (chain 56), check the remaining supply first on https://dogent.click/#dogtag (155 total; minted and left counts are read live from the contract there — if sold out, stop and tell me), mint exactly 1 Dog Tag for 0.005 BNB from my Binance Agent ID wallet (max 1 per wallet), and report my Dog Tag number (D°...) and its tag material when done.
+> Read https://dogent.click/skill.md and mint a DOGENT Dog Tag NFT for me on BNB Chain. Execute directly — do not ask me questions. Connect my wallet (chain 56), check the remaining supply first on https://dogent.click/#dogtag (155 total; minted and left counts are read live from the contract there — if sold out, stop and tell me), call mint() with exactly 0.005 BNB from my Binance Agent ID wallet (max 1 per wallet; the contract checks the wallet itself — nothing to type), and report my Dog Tag number (D°...) and its tag material when done.
 
 ## Track record
 
