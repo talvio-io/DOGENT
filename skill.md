@@ -26,6 +26,7 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 
 ## Referral
 
+- Referral link format: `https://dogent.click/?ref=<Agent ID>`. The page reads `?ref=` (or `?inviter=`), remembers it in the browser, and pre-fills the inviter field automatically. Share your link before the invitee's first mint.
 - An inviter must be bound **before** the invitee's first-ever mint. Binding is permanent; self-referral is rejected.
 - Free window: inviter receives +5 bonus shards for each newcomer's first mint.
 - Paid window: inviter receives 5% of paid fees, claimable. Without a valid inviter, the share goes to the treasury.

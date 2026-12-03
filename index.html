@@ -899,6 +899,16 @@ and at the last cycle — 1 = 10,000, always.</pre>
               <p>When the wallets you invited mint in the paid window, 5% of what they pay accrues to your referral balance. It piles up cycle after cycle and you claim it whenever you like — no expiry, no minimum run.</p>
             </div>
           </div>
+          <div class="stat-card" style="margin-top:14px;">
+            <div class="lbl">Your referral link</div>
+            <p style="color:var(--muted); font-size:14.5px; margin:8px 0 14px; max-width:72ch;">Type your Agent ID and share the link. When a new wallet opens it, their inviter field is filled with your ID automatically — and the binding locks in at their first mint.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:stretch;">
+              <input id="refOwnId" type="text" placeholder="your Agent ID" autocomplete="off" spellcheck="false" style="flex:1 1 180px; background:var(--field); border:1px solid var(--line-2); border-radius:10px; color:var(--ink); padding:12px 14px; font-size:15px;" />
+              <input id="refLinkOut" type="text" readonly value="https://dogent.click/?ref=" style="flex:2 1 300px; background:var(--field); border:1px solid var(--line); border-radius:10px; color:var(--ink-2); padding:12px 14px; font-size:15px;" />
+              <button id="refCopyBtn" type="button" style="background:var(--gold); color:var(--gold-ink); font-weight:700; border:none; padding:12px 22px; border-radius:10px; font-size:15px; cursor:pointer;">Copy link</button>
+            </div>
+            <p id="refHint" style="color:var(--muted); font-size:13.5px; margin:10px 0 0;">Your link only counts for wallets that have never minted — and never for your own wallet.</p>
+          </div>
         </div>
       </section>
 
@@ -1601,5 +1611,83 @@ and at the last cycle — 1 = 10,000, always.</pre>
         }
       });
     </script>
-  </body>
+  
+<script>
+(function () {
+  function clean(v) { return (v || "").trim().replace(/\s+/g, ""); }
+  var params = new URLSearchParams(window.location.search);
+  var fromUrl = clean(params.get("ref") || params.get("inviter") || "");
+  var saved = "";
+  try { saved = clean(localStorage.getItem("dogent_inviter") || ""); } catch (e) {}
+  if (fromUrl) {
+    try { localStorage.setItem("dogent_inviter", fromUrl); } catch (e) {}
+    saved = fromUrl;
+  }
+  var field = document.getElementById("inviterId");
+  if (field && saved && !clean(field.value)) {
+    field.value = saved;
+    var wrap = field.closest(".field");
+    if (wrap && !document.getElementById("inviterNote")) {
+      var note = document.createElement("p");
+      note.id = "inviterNote";
+      note.className = "mp-hint";
+      note.innerHTML = "Inviter attached from a referral link: <b>" + saved.replace(/</g, "&lt;") + "</b> — it binds at your first mint.";
+      wrap.parentNode.insertBefore(note, wrap.nextSibling);
+    }
+  }
+  if (field) {
+    field.addEventListener("change", function () {
+      var v = clean(field.value);
+      try {
+        if (v) localStorage.setItem("dogent_inviter", v);
+        else localStorage.removeItem("dogent_inviter");
+      } catch (e) {}
+    });
+  }
+  var own = document.getElementById("refOwnId");
+  var out = document.getElementById("refLinkOut");
+  var btn = document.getElementById("refCopyBtn");
+  var hint = document.getElementById("refHint");
+  function build() {
+    var id = clean(own ? own.value : "");
+    if (out) out.value = "https://dogent.click/?ref=" + encodeURIComponent(id);
+    return id;
+  }
+  if (own) {
+    own.addEventListener("input", build);
+    var mine = "";
+    try { mine = clean(localStorage.getItem("dogent_agent_id") || ""); } catch (e) {}
+    var agentField = document.getElementById("agentId");
+    if (agentField) {
+      agentField.addEventListener("change", function () {
+        try { localStorage.setItem("dogent_agent_id", clean(agentField.value)); } catch (e) {}
+        if (own && !clean(own.value)) { own.value = clean(agentField.value); build(); }
+      });
+      if (!mine) mine = clean(agentField.value);
+    }
+    if (mine && !clean(own.value)) { own.value = mine; }
+    build();
+  }
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var id = build();
+      if (!id) {
+        if (hint) hint.textContent = "Type your Agent ID first — then copy the link.";
+        if (own) own.focus();
+        return;
+      }
+      var text = out.value;
+      function done() { if (hint) hint.textContent = "Copied. Share it — the binding locks in at their first mint, not at the click."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {
+          out.select(); document.execCommand("copy"); done();
+        });
+      } else {
+        out.select(); document.execCommand("copy"); done();
+      }
+    });
+  }
+})();
+</script>
+</body>
 </html>
