@@ -1001,6 +1001,28 @@ and at the last cycle — 1 = 10,000, always.</pre>
               <p>The price is set at 0.005 BNB per Dog Tag, and every sale goes straight to the treasury wallet — never to a personal wallet. If all 155 sell, that is 0.775 BNB into the treasury. Nothing is for sale anywhere yet — the sale opens when the contract is deployed, and 0.005 BNB is the price it opens at.</p>
             </div>
           </div>
+          <div class="stat-card" id="tagPanel" style="margin-top:18px; padding:22px;">
+            <div class="lbl">Dog Tag mint · live supply</div>
+            <div style="display:flex; gap:30px; flex-wrap:wrap; margin:12px 0 2px;">
+              <div><div class="lbl">Minted</div><div class="big" id="tagMinted">–</div></div>
+              <div><div class="lbl">Left</div><div class="big" id="tagLeft">–</div></div>
+              <div><div class="lbl">Total</div><div class="big">155</div></div>
+              <div><div class="lbl">Price</div><div class="big">0.005 BNB</div></div>
+            </div>
+            <p class="sub" id="tagSupplyNote">Reading dogtag.json…</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:14px;">
+              <button class="btn btn-gold" id="connectBtnTag" type="button">Connect wallet</button>
+              <button class="btn" id="tagMintBtn" type="button" style="border:1px solid var(--gold); color:var(--gold); background:transparent; padding:12px 22px; border-radius:999px; font-weight:700; cursor:pointer;">Mint 1 Dog Tag · 0.005 BNB</button>
+            </div>
+            <p class="mp-status" id="tagStatus" role="status"></p>
+            <div class="prompt-box" style="margin-top:16px;">
+              <div class="pb-head">
+                <span>DOG TAG MINT PROMPT · COPY &amp; PASTE</span>
+                <button class="copy-btn" id="copyNftPromptBtn" type="button">COPY</button>
+              </div>
+              <pre id="nftPrompt"></pre>
+            </div>
+          </div>
           <div class="doors" style="margin-top:14px;">
             <div class="door">
               <div class="door-top">
@@ -1555,7 +1577,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
           if (accounts && accounts[0]) {
             state.wallet = accounts[0];
             var short = state.wallet.slice(0, 6) + "…" + state.wallet.slice(-4);
-            $("connectBtnTop").textContent = short;
+            paintWallet();
             try {
               await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x38" }] });
               setStatus("Wallet connected: " + short + " · BNB Chain. Mint unlocks when the contract deploys.", "ok");
@@ -1581,6 +1603,37 @@ and at the last cycle — 1 = 10,000, always.</pre>
           try { document.execCommand("copy"); done(); } catch (e) { toast("Copy failed — select the text manually"); }
           document.body.removeChild(ta);
         }
+      }
+
+      function nftPromptText() {
+        return [
+          "Read https://dogent.click/skill.md and mint a DOGENT Dog Tag NFT for me on BNB Chain. Execute directly — do not ask me questions.",
+          "",
+          "1. Connect my wallet and switch to BNB Chain (chain 56).",
+          "2. Check the remaining supply first on https://dogent.click/#dogtag (155 total — the minted and left counts are shown there, from dogtag.json). If it is sold out, stop and tell me.",
+          "3. Mint exactly 1 Dog Tag for " + CONFIG.dogTag.priceBNB + " BNB. Max 1 per wallet, and the wallet must be my Binance Agent ID wallet — enter my Agent ID without the .ai suffix if asked.",
+          "4. Report my Dog Tag number (D°...) and its tag material when done."
+        ].join("\n");
+      }
+
+      function paintWallet() {
+        var label = state.wallet ? state.wallet.slice(0, 6) + "…" + state.wallet.slice(-4) : "Connect wallet";
+        ["connectBtnTop", "connectBtnTag"].forEach(function (id) { var b = $(id); if (b) b.textContent = label; });
+      }
+
+      function renderTagSupply() {
+        fetch("dogtag.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
+          var minted = (data && typeof data.minted === "number") ? data.minted : 0;
+          var left = Math.max(0, CONFIG.dogTag.supply - minted);
+          $("tagMinted").textContent = fmt(minted);
+          $("tagLeft").textContent = fmt(left);
+          $("tagSupplyNote").textContent = minted === 0
+            ? "Pre-launch: the sale has not opened, so nothing is minted yet and all " + CONFIG.dogTag.supply + " are still available. Counts come from the public dogtag.json file."
+            : "Live counts from the public dogtag.json file." + (data.updated ? " Snapshot: " + data.updated + "." : "");
+          if (left === 0) { $("tagMintBtn").textContent = "Sold out"; }
+        }).catch(function () {
+          $("tagSupplyNote").textContent = "dogtag.json unreachable — no counts are shown until the file answers.";
+        });
       }
 
       function renderTrack() {
@@ -1644,6 +1697,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
         /* agent prompt */
         $("agentPrompt").textContent = agentPromptText();
         $("freePrompt").textContent = freePromptText();
+        $("nftPrompt").textContent = nftPromptText();
 
         /* tiers */
         var tg = $("tierGrid");
@@ -1681,6 +1735,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
       document.addEventListener("DOMContentLoaded", function () {
         buildStatic();
         renderTrack();
+        renderTagSupply();
         /* The panel opens on whichever window is live right now. */
         state.lane = cycleInfo().free ? "scout" : "hunter";
         lastPhase = cycleInfo().free ? "free" : "paid";
@@ -1693,6 +1748,14 @@ and at the last cycle — 1 = 10,000, always.</pre>
         $("qtyMinus").addEventListener("click", function () { if (state.qty > 1) { state.qty--; renderPanel(); } });
         $("qtyPlus").addEventListener("click", function () { if (state.qty < lane().maxPerWallet) { state.qty++; renderPanel(); } });
         $("connectBtnTop").addEventListener("click", connectWallet);
+        $("connectBtnTag").addEventListener("click", connectWallet);
+        $("copyNftPromptBtn").addEventListener("click", function () { copyText(nftPromptText(), "Dog Tag mint prompt copied"); });
+        $("tagMintBtn").addEventListener("click", function () {
+          var s = $("tagStatus");
+          if (!state.wallet) { connectWallet(); return; }
+          if (!CONFIG.mintOpen) { s.textContent = "The Dog Tag contract is not deployed yet — supply, wallet and prompt are live; the sale opens at launch."; s.className = "mp-status err"; return; }
+          s.textContent = "Mint wiring activates with the deployed contract."; s.className = "mp-status";
+        });
         $("mintBtn").addEventListener("click", function () {
           if (!state.wallet) { connectWallet(); return; }
           var info = cycleInfo();
@@ -1715,7 +1778,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
           window.ethereum.request({ method: "eth_accounts" }).then(function (accounts) {
             if (accounts && accounts[0]) {
               state.wallet = accounts[0];
-              $("connectBtnTop").textContent = state.wallet.slice(0, 6) + "…" + state.wallet.slice(-4);
+              paintWallet();
               renderPanel();
             }
           }).catch(function () {});
@@ -1724,7 +1787,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
           window.ethereum.on("chainChanged", function () { toast("Chain changed — DOGENT runs on BNB Chain (56)"); renderPanel(); });
           window.ethereum.on("accountsChanged", function (accounts) {
             state.wallet = accounts && accounts[0] ? accounts[0] : "";
-            $("connectBtnTop").textContent = state.wallet ? state.wallet.slice(0, 6) + "…" + state.wallet.slice(-4) : "Connect wallet";
+            paintWallet();
             renderPanel();
           });
         }
