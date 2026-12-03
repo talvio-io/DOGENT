@@ -735,14 +735,14 @@
           <div class="sec-head">
             <p class="kicker">The Token · Swap</p>
             <h2>$DOGENT is issued by shards — 95% public, 2% LP, 3% team + event</h2>
-            <p>$DOGENT comes into existence only as shards are swapped: every shard carries a fixed claim on tokens, and the total can never pass the hard cap. The split follows the shards — the <strong style="color:var(--ink-2)">9,500,000 public shards</strong> back 95% of the cap, and the <strong style="color:var(--ink-2)">500,000 reserve shards</strong> back the rest: 200,000 for the liquidity pool (2%) and 300,000 for the team + events (3%), swapped at the same locked rate and the same swap fee as everyone else. <strong style="color:var(--ink-2)">Swapping is open from the start</strong> — any shard holder can swap at any time; the <span data-fact="poolthreshold">1,000,000</span>-shard mark gates only the liquidity pool opening. And every fee — the paid-window mint fee, the per-shard swap fee, and Dog Tag sales — lands in one place: the treasury wallet, never a personal wallet.</p>
+            <p>$DOGENT comes into existence only as shards are swapped: every shard carries a fixed claim on tokens, and the total can never pass the hard cap. The split follows the shards — the <strong style="color:var(--ink-2)">9,500,000 public shards</strong> back 95% of the cap, and the <strong style="color:var(--ink-2)">500,000 reserve shards</strong> back the rest: 200,000 for the liquidity pool (2%) and 300,000 for the team + events (3%), swapped at the same locked rate and the same swap fee as everyone else. <strong style="color:var(--ink-2)">Swapping unlocks per cycle</strong> — a cycle's shards can be swapped starting 10 minutes after that cycle closes; the <span data-fact="poolthreshold">1,000,000</span>-shard mark gates only the liquidity pool opening. And every fee — the paid-window mint fee, the per-shard swap fee, and Dog Tag sales — lands in one place: the treasury wallet, never a personal wallet.</p>
           </div>
           <div class="stat-cards">
             <div class="stat-card">
               <div class="lbl">Exchange rate — locked</div>
               <div class="big">1 = <span data-fact="tokenratio">10,000</span></div>
               <div class="sub">1 shard = 10,000 DOGENT · fixed forever</div>
-              <p>The rate is set before launch and locked in the contract. It never changes mid-run — not for early wallets, not for late ones. Every shard, whenever it was taken, swaps at exactly the same rate — from the moment the mint opens, at any time you choose.</p>
+              <p>The rate is set before launch and locked in the contract. It never changes mid-run — not for early wallets, not for late ones. Every shard, whenever it was taken, swaps at exactly the same rate — each cycle's shards unlock 10 minutes after that cycle closes, then swap any time you choose.</p>
             </div>
             <div class="stat-card">
               <div class="lbl">Max token supply</div>
@@ -776,15 +776,15 @@
               <div class="step-row">
                 <span class="n">01</span>
                 <div>
-                  <h3>Take shards — swapping is already open</h3>
-                  <p>Shards are the claim, and the swap desk opens the same moment the mint does. Collect shards cycle by cycle — free in the first 15 minutes, paid in the last 5 — up to 10 per wallet per cycle. Your shard balance is your token balance in waiting, at the locked rate, swappable whenever you like.</p>
+                  <h3>Take shards — they unlock 10 minutes after the cycle</h3>
+                  <p>Shards are the claim. Collect shards cycle by cycle — free in the first 15 minutes, paid in the last 5 — up to 10 per wallet per cycle. When the cycle closes, its shards unlock for swapping 10 minutes later. Your shard balance is your token balance in waiting, at the locked rate.</p>
                 </div>
               </div>
               <div class="step-row">
                 <span class="n">02</span>
                 <div>
-                  <h3>Swap any time — the threshold is for the pool only</h3>
-                  <p>There is no swap gate: send the shards you want to convert — any amount, whenever you like, from day one. The 1,000,000-shard mark only decides when the liquidity pool opens; it never blocks a swap. There is no deadline and no partial-rate games.</p>
+                  <h3>Swap once unlocked — the threshold is for the pool only</h3>
+                  <p>Once a cycle's shards unlock — 10 minutes after that cycle closes — send the shards you want to convert, any amount, whenever you like. The 1,000,000-shard mark only decides when the liquidity pool opens; it never blocks a swap. There is no deadline and no partial-rate games.</p>
                 </div>
               </div>
               <div class="step-row">
@@ -1077,7 +1077,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
                 <span class="c-addr">not deployed yet</span>
               </div>
               <div class="contract-row">
-                <div class="c-info"><b>$DOGENT token</b><span>Issued against shards at a locked 1 shard = 10,000 DOGENT — max 100,000,000,000, minted only as shards are swapped. Allocation follows the shards: 95% public, 2% LP reserve, 3% team + event reserve. Swapping opens together with the mint. Not launched, not for sale anywhere.</span></div>
+                <div class="c-info"><b>$DOGENT token</b><span>Issued against shards at a locked 1 shard = 10,000 DOGENT — max 100,000,000,000, minted only as shards are swapped. Allocation follows the shards: 95% public, 2% LP reserve, 3% team + event reserve. Shards unlock for swapping 10 minutes after their cycle closes. Not launched, not for sale anywhere.</span></div>
                 <span class="c-addr">not deployed yet</span>
               </div>
               <div class="contract-row">
@@ -1143,11 +1143,11 @@ and at the last cycle — 1 = 10,000, always.</pre>
             </details>
             <details class="faq-item">
               <summary>Is there a $DOGENT token?</summary>
-              <p>Yes. $DOGENT is issued only against shards: 1 shard = 10,000 DOGENT, so the maximum supply is 10,000,000 shards × 10,000 = 100,000,000,000 (100 billion). The split follows the shards: 95,000,000,000 (95%) backs the 9,500,000 public shards; 2,000,000,000 (2%) backs the 200,000 LP reserve shards set aside as the token side of the liquidity pool; and 3,000,000,000 (3%) backs the 300,000 team + event reserve shards — held for the team and future events, and swapped the same way as any other shard, at the same rate and the same swap fee. Tokens that no shard backs are never minted. And shards can be swapped for tokens from the moment the mint opens — no waiting for any threshold; the 1,000,000-shard mark only decides when the liquidity pool opens.</p>
+              <p>Yes. $DOGENT is issued only against shards: 1 shard = 10,000 DOGENT, so the maximum supply is 10,000,000 shards × 10,000 = 100,000,000,000 (100 billion). The split follows the shards: 95,000,000,000 (95%) backs the 9,500,000 public shards; 2,000,000,000 (2%) backs the 200,000 LP reserve shards set aside as the token side of the liquidity pool; and 3,000,000,000 (3%) backs the 300,000 team + event reserve shards — held for the team and future events, and swapped the same way as any other shard, at the same rate and the same swap fee. Tokens that no shard backs are never minted. And shards can be swapped for tokens starting 10 minutes after their cycle closes; the 1,000,000-shard mark only decides when the liquidity pool opens.</p>
             </details>
             <details class="faq-item">
               <summary>How do I swap my shards for tokens?</summary>
-              <p>You can swap from the moment the mint opens — swapping is never locked behind a threshold. Send in the shards you want to convert, any amount at any time, and receive 10,000 DOGENT per shard from the swap pool. The 1,000,000-shard mark gates only the liquidity pool opening, not swapping. Swapping is paid: the fee is 0.00022 BNB per shard swapped — swapping 10 shards costs 0.0022 BNB, swapping 250 shards costs 0.055 BNB. That is a different fee from the paid window's 0.000222 BNB per mint: the mint fee buys shards during the cycle, the swap fee converts shards you already hold. The swapped shards are burned, so each shard converts exactly once. The rate is locked before launch and never changes. Holding is fine too — an unswapped shard keeps its claim indefinitely.</p>
+              <p>Your shards unlock 10 minutes after the cycle you minted them in closes. From then on you can swap any amount at any time and receive 10,000 DOGENT per shard from the swap pool. The 1,000,000-shard mark gates only the liquidity pool opening, not swapping. Swapping is paid: the fee is 0.00022 BNB per shard swapped — swapping 10 shards costs 0.0022 BNB, swapping 250 shards costs 0.055 BNB. That is a different fee from the paid window's 0.000222 BNB per mint: the mint fee buys shards during the cycle, the swap fee converts shards you already hold. The swapped shards are burned, so each shard converts exactly once. The rate is locked before launch and never changes. Holding is fine too — an unswapped shard keeps its claim indefinitely.</p>
             </details>
             <details class="faq-item">
               <summary>Where do the fees go, and when does the pool open?</summary>
@@ -1294,9 +1294,10 @@ and at the last cycle — 1 = 10,000, always.</pre>
            poolThresholdShards shards have been taken: lpFromTreasuryPct
            to the liquidity pool, treasuryReservePct kept in reserve.
            Swapped shards are burned; tokens are paid out of the swap
-           pool. The swap opens together with the mint — holders can
-           swap at any time; poolThresholdShards gates only the
-           liquidity pool opening, never swapping.
+           pool. A cycle's shards unlock for swapping 10 minutes
+           after that cycle closes (claimDelayMinutes); once unlocked
+           they can be swapped at any time. poolThresholdShards gates
+           only the liquidity pool opening, never swapping.
            Swapping is paid: swapFeePerShardBNB per shard swapped.
            That fee is separate from the cycle's paid-window price
            (paidPriceBNB per mint) — two different fees. */
@@ -1321,7 +1322,8 @@ and at the last cycle — 1 = 10,000, always.</pre>
           lpFromTreasuryPct: 80,
           treasuryReservePct: 20,
           poolThresholdShards: 1000000,
-          swapFeePerShardBNB: 0.00022
+          swapFeePerShardBNB: 0.00022,
+          claimDelayMinutes: 10
         },
         /* The Dog Tag NFT: a separate credential product, NOT a shard.
            Supply 155, max 1 per Agent ID wallet. Holders get access to

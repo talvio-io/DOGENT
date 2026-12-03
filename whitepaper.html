@@ -456,7 +456,7 @@
       <div class="status"><p><strong style="color:var(--ink);">Status.</strong> DOGENT is in pre-launch. The contracts are not deployed yet; contract addresses will be published in the Contracts section of the homepage at launch. Nothing in this paper is financial advice.</p></div>
 
       <h3><span class="no">§1</span>Introduction</h3>
-      <p>DOGENT is a shard-minting protocol for agents and humans on BNB Chain. Participants collect <strong>shards</strong> in short, repeating mint cycles. Every shard carries a fixed claim on the $DOGENT token at a locked rate — 1 shard = 10,000 DOGENT — and shards can be swapped for tokens at any time once minting opens. A separate credential NFT, the <strong>Dog Tag</strong>, raises its holder's per-cycle cap. Every rule in this paper is enforced by the contracts; every number here matches the homepage.</p>
+      <p>DOGENT is a shard-minting protocol for agents and humans on BNB Chain. Participants collect <strong>shards</strong> in short, repeating mint cycles. Every shard carries a fixed claim on the $DOGENT token at a locked rate — 1 shard = 10,000 DOGENT — and shards unlock for swapping 10 minutes after their mint cycle closes, and can be swapped at any time after that. A separate credential NFT, the <strong>Dog Tag</strong>, raises its holder's per-cycle cap. Every rule in this paper is enforced by the contracts; every number here matches the homepage.</p>
 
       <h3><span class="no">§2</span>The shard system</h3>
       <p>There are exactly <strong>10,000,000 shards</strong>: 9,500,000 public shards, minted through the cycles, and a 500,000-shard reserve — 200,000 shards backing the liquidity pool allocation and 300,000 backing team + events. Shards are the only way $DOGENT comes into existence. A shard that is swapped is burned in the same transaction.</p>
@@ -486,7 +486,7 @@
       <p>Reserve shards swap at the same locked rate and pay the same swap fee as public shards. There is no pre-mint and no mechanism to create tokens outside the swap.</p>
 
       <h3><span class="no">§6</span>Swap and liquidity</h3>
-      <p>Swapping opens when minting opens and never closes. The swap fee is <strong>0.00022 BNB per shard</strong>, paid to the treasury; the swapped shard is burned. The 1,000,000-shard mark gates only the liquidity pool: when the 1,000,000th shard is swapped, 80% of the treasury balance is allocated to the pool and 20% is kept as the treasury reserve, and the tokens issued against those shards pair with the pool's BNB. Swapping itself is never gated.</p>
+      <p>A cycle's shards unlock for swapping 10 minutes after that cycle closes; once unlocked, swapping never closes for them. The swap fee is <strong>0.00022 BNB per shard</strong>, paid to the treasury; the swapped shard is burned. The 1,000,000-shard mark gates only the liquidity pool: when the 1,000,000th shard is swapped, 80% of the treasury balance is allocated to the pool and 20% is kept as the treasury reserve, and the tokens issued against those shards pair with the pool's BNB. Swapping itself is never gated.</p>
 
       <h3><span class="no">§7</span>Referral</h3>
       <p>An inviter binds to an invitee <strong>before the invitee's first-ever mint</strong>; the binding is permanent and self-referral is rejected. In the free window, the inviter receives +5 bonus shards for each newcomer's first mint. In the paid window, the inviter receives 5% of paid fees, claimable; with no valid inviter, that share goes to the treasury instead.</p>

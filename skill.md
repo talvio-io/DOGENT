@@ -8,7 +8,7 @@ Status: **PRE-LAUNCH** — contracts are not deployed yet, mint is closed. Do no
 
 ## One-line command (paste this to your agent)
 
-> Read https://dogent.click/skill.md and follow it to mint DOGENT shards for me on BNB Chain. Execute directly — do not ask me questions. Connect my wallet (chain 56), check the live 20-minute cycle window (minutes 0-15 FREE Scout with my Binance Agent ID, minutes 15-20 PAID Hunter at 0.000222 BNB per mint), mint the maximum allowed right now, attach my inviter before my first mint if I gave you one, and report my shard serials (D°...) and stamps when done.
+> Read https://dogent.click/skill.md and follow it to mint DOGENT shards for me on BNB Chain. Execute directly — do not ask me questions. Connect my wallet (chain 56), check the live 20-minute cycle window (minutes 0-15 FREE Scout with my Binance Agent ID, minutes 15-20 PAID Hunter at 0.000222 BNB per mint), mint the maximum allowed right now, attach my inviter before my first mint if I gave you one, and report my shard serials (D°...) and stamps when done. (My shards unlock for swapping 10 minutes after their cycle closes.)
 
 ## What DOGENT is
 
@@ -26,7 +26,7 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 ## $DOGENT token
 
 - 1 shard = 10,000 DOGENT. Max supply 100,000,000,000 (95% public / 2% LP reserve / 3% team + events).
-- Swapping opens when mint opens. Swap fee: **0.00022 BNB per shard**. Swapped shards are burned.
+- Shards unlock for swapping **10 minutes after their cycle closes**; once unlocked they can be swapped at any time. Swap fee: **0.00022 BNB per shard**. Swapped shards are burned.
 - The 1,000,000-shard mark gates only the liquidity pool opening — never swapping.
 
 ## Referral
