@@ -1660,23 +1660,27 @@ and at the last cycle — 1 = 10,000, always.</pre>
       function agentPromptText() {
         var inv = (typeof inviterAddress === "function") ? inviterAddress() : "0x0000000000000000000000000000000000000000";
         return [
-          "Mint DOGENT shards for me now — DOGENT is live on BNB Chain. Execute directly, no questions.",
-          "Engine: " + CONFIG.contractAddress + " · Guide: https://dogent.click/skill.md",
-          "Connect my wallet (BNB Chain, chain 56). It must hold my Binance Agent ID — the contract checks the wallet itself, nothing to type.",
-          "Mint the maximum in the current window. Cycles run 20 minutes: minutes 0-15 FREE — mintFree(qty, inviter), max " + CONFIG.cycle.maxPerWalletPerCycle + " per cycle (30 with a Dog Tag). Minutes 15-20 PAID — mintPaid(qty, inviter) with exactly " + CONFIG.cycle.paidPriceBNB + " BNB per call.",
-          "Inviter: " + inv + " (a wallet address — attach before my first mint).",
-          "Report my serials (D°...) and stamps. Shards unlock 10 minutes after their cycle closes: swap(qty) pays " + fmt(CONFIG.token.shardRatio) + " $DOGENT per shard, fee " + CONFIG.token.swapFeePerShardBNB + " BNB per shard."
+          "MINT DOGENT — execute now, no questions. Full spec: https://dogent.click/skill.md",
+          "CHAIN: BNB Chain (56) · ENGINE: " + CONFIG.contractAddress,
+          "ALGORITHM: cycle = floor(unixTime / 1200); minute = (unixTime % 1200) / 60.",
+          "minute < 15 → FREE: send to ENGINE, value 0, data = 0x0db5ae5a + pad32(qty) + pad32(inviter). Wallet must hold a Binance Agent ID. Max qty 10 (30 with a Dog Tag).",
+          "minute >= 15 → PAID: send to ENGINE, value 222000000000000 wei (0.000222 BNB), data = 0xe394abcb + pad32(qty) + pad32(inviter). Any wallet.",
+          "INVITER (use as-is): " + inv,
+          "SWAP LATER: shards unlock 10 minutes after their cycle closes → data = 0x94b918de + pad32(amount), value = amount x 220000000000000 wei; pays " + fmt(CONFIG.token.shardRatio) + " $DOGENT per shard.",
+          "Report: tx hash, serials (D°...), stamps."
         ].join("\n");
       }
 
       function freePromptText() {
         var inv = (typeof inviterAddress === "function") ? inviterAddress() : "0x0000000000000000000000000000000000000000";
+        var data = "0x0db5ae5a" + encUint(CONFIG.cycle.maxPerWalletPerCycle) + encAddr(inv);
         return [
-          "Mint FREE DOGENT shards for me now — execute directly, no questions.",
-          "Engine: " + CONFIG.contractAddress + " · Guide: https://dogent.click/skill.md",
-          "Free window only: minutes 0-15 of each 20-minute cycle. If the paid window is running, wait for the next cycle — never mint paid.",
-          "Call mintFree(" + CONFIG.cycle.maxPerWalletPerCycle + ", " + inv + ") from my wallet (BNB Chain). My wallet holds my Binance Agent ID — the contract checks the wallet itself, nothing to type. Max " + CONFIG.cycle.maxPerWalletPerCycle + " per cycle (30 with a Dog Tag).",
-          "Report my serials (D°...) and stamps."
+          "MINT FREE DOGENT — execute now, no questions.",
+          "TO: " + CONFIG.contractAddress + " (BNB Chain, 56)",
+          "DATA: " + data,
+          "VALUE: 0",
+          "RULE: send only in minutes 0-15 of a 20-minute cycle (cycle = floor(unixTime / 1200)). Paid window running? Wait for the next cycle — never pay. Wallet must hold a Binance Agent ID (checked on-chain). This call mints " + CONFIG.cycle.maxPerWalletPerCycle + " shards with inviter " + inv + " attached.",
+          "Report: tx hash, serials (D°...), stamps. Spec: https://dogent.click/skill.md"
         ].join("\n");
       }
 
@@ -1831,10 +1835,12 @@ and at the last cycle — 1 = 10,000, always.</pre>
 
       function nftPromptText() {
         return [
-          "Buy me a DOGENT Dog Tag NFT now — execute directly, no questions.",
-          "NFT: " + CONFIG.nftAddress + " · Guide: https://dogent.click/skill.md",
-          "Call mint() with exactly " + CONFIG.dogTag.priceBNB + " BNB from my wallet (BNB Chain). My wallet holds my Binance Agent ID and owns no Dog Tag yet — max 1 per wallet.",
-          "Report my Dog Tag number (D°...) and its material."
+          "BUY DOGENT DOG TAG — execute now, no questions.",
+          "TO: " + CONFIG.nftAddress + " (BNB Chain, 56)",
+          "DATA: 0x1249c58b",
+          "VALUE: 5000000000000000 wei (0.005 BNB)",
+          "RULE: wallet must hold a Binance Agent ID; max 1 per wallet.",
+          "Report: tx hash, Dog Tag number (D°...), material. Spec: https://dogent.click/skill.md"
         ].join("\n");
       }
 

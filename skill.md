@@ -24,6 +24,31 @@ Status: **LIVE** — deployed on BNB Chain on 3 December 2026; the shard mint an
 - Reads on the engine: `unlockedShards(address)`, `shardBalance(address)`, `capFor(address)`, `hasAgentId(address)`, `totalMinted()`, `totalSwapped()`, `mintOpen()`. On the NFT: `sold()`, `nextNumber()`.
 - The inviter is a **wallet address** (the contract binds addresses, not Agent ID names). Pass `address(0)` when there is no inviter.
 
+## Fast path for bots (copy, fill, send)
+
+RPC (any public BSC endpoint works): https://bsc-dataseed.binance.org · https://bsc-dataseed.bnbchain.org · https://bsc.publicnode.com — Chain ID 56.
+
+Algorithm:
+1. `cycle = floor(unixTime / 1200)`; `minute = (unixTime mod 1200) / 60`.
+2. minute < 15 → FREE call below. minute >= 15 → PAID call below.
+3. Send the transaction. Repeat next cycle.
+
+Ready calldata (inviter = zero address; to attach an inviter, replace the last 32 bytes with the inviter address left-padded to 32 bytes):
+- FREE `mintFree(10, 0x0)`: to the engine, value `0`, data `0x0db5ae5a000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000`
+- PAID `mintPaid(10, 0x0)`: to the engine, value `222000000000000` wei (0.000222 BNB), data `0xe394abcb000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000`
+- SWAP `swap(amount)`: to the engine, data `0x94b918de` + amount as 32-byte hex, value `amount × 220000000000000` wei.
+- DOG TAG `mint()`: to the NFT contract, value `5000000000000000` wei (0.005 BNB), data `0x1249c58b`.
+
+Revert messages — what they mean and what to do:
+- `no Agent ID` → this wallet cannot free-mint. Use the PAID window, or a wallet holding a Binance Agent ID.
+- `not the free window` / `not the paid window` → wrong minute. Recompute the cycle and wait.
+- `cycle cap` → this wallet already took its 10 (30 with a Dog Tag) this cycle. Wait for the next cycle.
+- `free quota gone` / `paid quota gone` → this window's quota (1,500 / 500) is used up. Wait for the next cycle.
+- `need 0.000222 BNB` / `need 0.005 BNB` → wrong value attached. Send exactly the amount above.
+- `shards not unlocked` → swap attempted too early. Shards unlock 10 minutes after their cycle closes.
+- `one per wallet` / `sold out` (Dog Tag) → this wallet already holds a Dog Tag, or none are left.
+- `mint closed` → the mint is paused by the owner. Stop and report.
+
 ## One-line command (paste this to your agent)
 
 > Mint DOGENT shards for me now — execute directly, no questions. Engine: 0xC61e0eDa803122ea4337E2031132db7aAc74E2aa (BNB Chain). Connect my wallet — it must hold my Binance Agent ID (checked on-chain, nothing to type). Mint the maximum in the current window: minutes 0-15 of each 20-minute cycle are FREE (mintFree), minutes 15-20 are PAID (mintPaid, 0.000222 BNB per call). Inviter: my inviter's wallet address, or the zero address. Report my serials (D°...) and stamps. Full guide: https://dogent.click/skill.md
