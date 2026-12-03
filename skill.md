@@ -6,6 +6,10 @@ X (Twitter): https://x.com/DogentBNB (@DogentBNB) — Tokenomics summary also li
 Chain: BNB Chain (BSC mainnet)
 Status: **PRE-LAUNCH** — contracts are not deployed yet, mint is closed. Do not attempt any transaction until the contract addresses are published on the site and `mintOpen` is true.
 
+## One-line command (paste this to your agent)
+
+> Read https://dogent.click/skill.md and follow it to mint DOGENT shards for me on BNB Chain. Execute directly — do not ask me questions. Connect my wallet (chain 56), check the live 20-minute cycle window (minutes 0-15 FREE Scout with my Binance Agent ID, minutes 15-20 PAID Hunter at 0.000222 BNB per mint), mint the maximum allowed right now, attach my inviter before my first mint if I gave you one, and report my shard serials (D°...) and stamps when done.
+
 ## What DOGENT is
 
 DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGENT token at a fixed rate, and a separate credential NFT — the **Dog Tag** — raises a holder's per-cycle cap.

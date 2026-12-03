@@ -544,9 +544,9 @@
               <div class="field">
                 <label>Shards <span id="qtyHint">max 10 on Scout</span></label>
                 <div class="qty-row">
-                  <button class="qty-btn" id="qtyMinus" type="button" aria-label="One fewer tag">−</button>
+                  <button class="qty-btn" id="qtyMinus" type="button" aria-label="One fewer shard">−</button>
                   <div class="qty-val" id="qtyVal">1</div>
-                  <button class="qty-btn" id="qtyPlus" type="button" aria-label="One more tag">+</button>
+                  <button class="qty-btn" id="qtyPlus" type="button" aria-label="One more shard">+</button>
                 </div>
               </div>
             </div>
@@ -1403,15 +1403,14 @@ and at the last cycle — 1 = 10,000, always.</pre>
 
       function agentPromptText() {
         return [
-          "Mint DOGENT shards for me on BNB Chain. DOGENT runs on a 20-minute cycle: minutes 0–15 are the free window, minutes 15–20 are the paid window.",
+          "Read https://dogent.click/skill.md and follow it to mint DOGENT shards for me on BNB Chain. Execute directly — do not ask me questions.",
           "",
           "1. Connect my wallet and switch to BNB Chain (chain 56).",
-          "2. In the FREE window, use the SCOUT lane: free, up to " + CONFIG.cycle.maxPerWalletPerCycle + " shards, Pup stamp. Enter my Binance Agent ID without the .ai suffix.",
-          "3. In the PAID window, use the HUNTER lane: " + CONFIG.cycle.paidPriceBNB + " BNB per mint (flat, not per shard), up to " + CONFIG.cycle.maxPerWalletPerCycle + " shards, can pull Pup / Good Boy / Alpha.",
-          "4. Max " + CONFIG.cycle.maxPerWalletPerCycle + " shards per wallet per cycle — if I want more, wait for the next cycle to open.",
-          "5. If I gave you an inviter link or Agent ID, attach it BEFORE my first-ever mint — the binding is permanent and self-referral is rejected. My inviter earns +" + CONFIG.referral.freeBonusShards + " shards for my first free mint and " + CONFIG.referral.paidSharePct + "% of my paid mints, accrued to a balance they can claim.",
-          "6. Report back my serial number(s) and stamp(s) when done.",
-          "7. My shards are a claim on the $DOGENT token at a locked rate of 1 shard = " + fmt(CONFIG.token.shardRatio) + " DOGENT (max token supply " + fmt(CONFIG.token.maxSupply) + "). Of the " + fmt(CONFIG.supply) + " shards, " + fmt(CONFIG.publicSupply) + " are public through the cycles and " + fmt(CONFIG.reserveShards) + " are reserve: " + fmt(CONFIG.token.lpReserveShards) + " for the liquidity pool — worth " + fmt(CONFIG.token.lpReserveTokens) + " DOGENT (" + CONFIG.token.lpReservePct + "% of the cap) — and " + fmt(CONFIG.token.teamEventReserveShards) + " for the team + events — worth " + fmt(CONFIG.token.teamEventReserveTokens) + " DOGENT (" + CONFIG.token.teamEventReservePct + "% of the cap) — swapped under the same rate and swap fee as public shards. The swap opens together with the mint — I can swap at any time, and the " + fmt(CONFIG.token.poolThresholdShards) + "-shard mark gates only the liquidity pool opening, never swapping. When I ask you to swap, convert my shards at that rate and pay the swap fee of " + CONFIG.token.swapFeePerShardBNB + " BNB per shard swapped (separate from the paid window's " + CONFIG.cycle.paidPriceBNB + " BNB per mint) — swapped shards are burned and the tokens come from the swap pool."
+          "2. Check the live 20-minute cycle window: minutes 0-15 are FREE, minutes 15-20 are PAID.",
+          "3. FREE window: mint with the SCOUT lane — free, max " + CONFIG.cycle.maxPerWalletPerCycle + " shards, enter my Binance Agent ID (no .ai suffix).",
+          "4. PAID window: mint with the HUNTER lane — " + CONFIG.cycle.paidPriceBNB + " BNB per mint, max " + CONFIG.cycle.maxPerWalletPerCycle + " shards, can pull Rare and Legendary stamps.",
+          "5. Mint the maximum allowed in the current window, right now. If I gave you an inviter link or Agent ID, attach it BEFORE my first mint.",
+          "6. When done, report my shard serial numbers (D°...) and stamps."
         ].join("\n");
       }
 
@@ -1438,8 +1437,8 @@ and at the last cycle — 1 = 10,000, always.</pre>
       function renderMintBtn() {
         var btn = $("mintBtn");
         if (!state.wallet) { btn.textContent = "Connect wallet first"; btn.disabled = false; return; }
-        if (!CONFIG.mintOpen) { btn.textContent = "Mint opens at launch"; btn.disabled = true; return; }
-        btn.textContent = "Mint " + state.qty + " tag" + (state.qty > 1 ? "s" : "") + " · " + lane().label;
+        if (!CONFIG.mintOpen) { btn.textContent = "Mint opens at launch"; btn.disabled = false; return; }
+        btn.textContent = "Mint " + state.qty + " shard" + (state.qty > 1 ? "s" : "") + " · " + lane().label;
         btn.disabled = false;
       }
 
@@ -1458,23 +1457,24 @@ and at the last cycle — 1 = 10,000, always.</pre>
         renderPanel();
       }
 
-      /* ---------- cycle clock (preview: anchored to page load) ---------- */
-      var cycleAnchor = Date.now();
+      /* ---------- cycle clock: real wall-clock windows ----------
+         Cycles are anchored to Unix time, exactly like the contract:
+         window = floor(unix / 1200). Minutes 0-15 free, 15-20 paid. */
       var lastPhase = null;
 
       function cycleInfo() {
         var C = CONFIG.cycle;
-        var totalMs = C.cycleMinutes * 60000;
-        var freeMs = C.freeMinutes * 60000;
-        var elapsed = Date.now() - cycleAnchor;
-        var idx = Math.floor(elapsed / totalMs);
-        var pos = elapsed - idx * totalMs;
-        var free = pos < freeMs;
+        var totalSec = C.cycleMinutes * 60;
+        var freeSec = C.freeMinutes * 60;
+        var nowSec = Math.floor(Date.now() / 1000);
+        var idx = Math.floor(nowSec / totalSec);
+        var pos = nowSec - idx * totalSec;
+        var free = pos < freeSec;
         return {
           n: idx + 1,
           free: free,
-          remainMs: free ? freeMs - pos : totalMs - pos,
-          frac: pos / totalMs
+          remainMs: (free ? freeSec - pos : totalSec - pos) * 1000,
+          frac: pos / totalSec
         };
       }
 
@@ -1488,7 +1488,7 @@ and at the last cycle — 1 = 10,000, always.</pre>
         var phase = $("cyclePhase");
         phase.textContent = info.free ? "● FREE WINDOW — OPEN" : "● PAID WINDOW — OPEN";
         phase.className = "cycle-phase " + (info.free ? "free" : "paid");
-        $("cycleNum").textContent = "Cycle #" + fmt(info.n) + " of " + fmt(CONFIG.cycle.totalCycles) + " · " + fmt(CONFIG.cycle.quotaPerCycle) + " shards";
+        $("cycleNum").textContent = "Live window · " + fmt(CONFIG.cycle.quotaPerCycle) + " shards per cycle · " + fmt(CONFIG.cycle.totalCycles) + " cycles total";
         $("cycleClock").textContent = fmtClock(info.remainMs);
         $("cycleClockLabel").textContent = info.free ? "left in the free window" : "left in the paid window";
         $("cycleNeedle").style.left = (info.frac * 100) + "%";
@@ -1612,7 +1612,13 @@ and at the last cycle — 1 = 10,000, always.</pre>
         $("connectBtnTop").addEventListener("click", connectWallet);
         $("mintBtn").addEventListener("click", function () {
           if (!state.wallet) { connectWallet(); return; }
-          if (!CONFIG.mintOpen) { setStatus("The DOGENT contract is not deployed yet — this panel is the live preview of the mint.", "err"); return; }
+          var info = cycleInfo();
+          if ((state.lane === "scout") !== info.free) {
+            setLane(info.free ? "scout" : "hunter");
+            setStatus("The " + (info.free ? "FREE" : "PAID") + " window is live right now — switched you to " + (info.free ? "SCOUT" : "HUNTER") + ". Tap Mint again.", "err");
+            return;
+          }
+          if (!CONFIG.mintOpen) { setStatus("The DOGENT contract is not deployed yet — the panel, windows and wallet are live; minting unlocks at launch.", "err"); return; }
           var L = lane();
           var id = $("agentId").value.trim().replace(/\.ai$/i, "");
           if (L.agentIdRequired && !id) { setStatus("Scout needs your Agent ID — type it above (without .ai).", "err"); $("agentId").focus(); return; }
@@ -1621,7 +1627,17 @@ and at the last cycle — 1 = 10,000, always.</pre>
         $("copyPromptBtn").addEventListener("click", function () { copyText(agentPromptText(), "Agent prompt copied"); });
         $("copyPromptBtn2").addEventListener("click", function () { copyText(agentPromptText(), "Agent prompt copied"); });
 
+        if (window.ethereum) {
+          window.ethereum.request({ method: "eth_accounts" }).then(function (accounts) {
+            if (accounts && accounts[0]) {
+              state.wallet = accounts[0];
+              $("connectBtnTop").textContent = state.wallet.slice(0, 6) + "…" + state.wallet.slice(-4);
+              renderPanel();
+            }
+          }).catch(function () {});
+        }
         if (window.ethereum && window.ethereum.on) {
+          window.ethereum.on("chainChanged", function () { toast("Chain changed — DOGENT runs on BNB Chain (56)"); renderPanel(); });
           window.ethereum.on("accountsChanged", function (accounts) {
             state.wallet = accounts && accounts[0] ? accounts[0] : "";
             $("connectBtnTop").textContent = state.wallet ? state.wallet.slice(0, 6) + "…" + state.wallet.slice(-4) : "Connect wallet";
