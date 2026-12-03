@@ -100,6 +100,10 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 
 > Buy me a DOGENT Dog Tag NFT now — execute directly, no questions. NFT: 0xA8b76BC05c40669aCEB83D5e3FA89643DadAa226 (BNB Chain). Call mint() with exactly 0.005 BNB from my wallet — it holds my Binance Agent ID and owns no Dog Tag yet (max 1 per wallet). Report my Dog Tag number (D°...) and material. Full guide: https://dogent.click/skill.md
 
+## Claim command (paste this to your agent)
+
+> CLAIM $DOGENT — execute now, no questions. Engine: 0xC61e0eDa803122ea4337E2031132db7aAc74E2aa (BNB Chain). STEP 1: call unlockedShards(myWallet) — data 0x63069732 + my wallet padded to 32 bytes. If 0, stop: shards unlock 10 minutes after their cycle closes. STEP 2: swap all of them — data 0x94b918de + amount as 32-byte hex, value amount × 220000000000000 wei (0.00022 BNB per shard); amount × 10,000 $DOGENT lands in my wallet in the same transaction. STEP 3: call referralBNB(myWallet) — data 0xd723f4e0 + padded wallet; if above 0, claim it with data 0xe02f1ebd, value 0. Report the tx hash, shards swapped and $DOGENT received.
+
 ## Track record
 
 - Public status file: https://dogent.click/status.json — project status (`{updated, mintOpen, shardsMinted, dogentClaimed}`), updated from on-chain totals. The homepage Claim panel reads its swap state live from the contract; this file is the public snapshot.
