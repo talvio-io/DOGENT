@@ -1,0 +1,36 @@
+{
+  "name": "DOGENT",
+  "symbol": "DOGENT",
+  "chain": "BNB Chain",
+  "chainId": 56,
+  "site": "https://dogent.click",
+  "skill": "https://dogent.click/skill.md",
+  "whitepaper": "https://dogent.click/whitepaper.html",
+  "status": "https://dogent.click/status.json",
+  "x": "https://x.com/DogentBNB",
+  "contracts": {
+    "engine": "0xC61e0eDa803122ea4337E2031132db7aAc74E2aa",
+    "token": "0x1F7D99010a134168446dc9A86EF5235A9FEdcB2f",
+    "dogTagNFT": "0xA8b76BC05c40669aCEB83D5e3FA89643DadAa226",
+    "treasury": "0xf8a0260cc74fc9f0cab352fdcf4c8953a009287c",
+    "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F"
+  },
+  "cycle": {
+    "seconds": 1200,
+    "formula": "cycle = floor(unixTime / 1200); minute = (unixTime % 1200) / 60",
+    "freeWindow": { "minutes": "0-15", "quotaPerCycle": 1500, "requires": "Binance Agent ID (checked on-chain from the wallet)", "maxPerWallet": 10 },
+    "paidWindow": { "minutes": "15-20", "quotaPerCycle": 500, "priceWeiPerCall": "222000000000000", "priceBNBPerCall": 0.000222, "maxPerWallet": 10, "rareStampsOnlyHere": true },
+    "dogTagHolderMaxPerWallet": 30
+  },
+  "supply": { "shardsTotal": 10000000, "shardsPublic": 9500000, "shardsReserve": 500000, "tokenMax": 100000000000, "tokenPerShard": 10000 },
+  "swap": { "unlockDelaySecondsAfterCycleClose": 600, "feeWeiPerShard": "220000000000000", "feeBNBPerShard": 0.00022, "poolOpensAtCumulativeSwappedShards": 1000000 },
+  "dogTag": { "supply": 155, "priceWei": "5000000000000000", "priceBNB": 0.005, "maxPerWallet": 1, "requires": "Binance Agent ID" },
+  "referral": { "inviterType": "wallet address", "binds": "before invitee's first-ever mint, permanent", "freeBonusShardsToInviter": 5, "paidFeeShareToInviter": "5%", "linkFormat": "https://dogent.click/?ref=<inviter wallet address>" },
+  "calls": {
+    "mintFree": { "to": "engine", "selector": "0x0db5ae5a", "valueWei": "0" },
+    "mintPaid": { "to": "engine", "selector": "0xe394abcb", "valueWei": "222000000000000" },
+    "swap": { "to": "engine", "selector": "0x94b918de", "valueWei": "amount * 220000000000000" },
+    "claimReferral": { "to": "engine", "selector": "0xe02f1ebd", "valueWei": "0" },
+    "dogTagMint": { "to": "dogTagNFT", "selector": "0x1249c58b", "valueWei": "5000000000000000" }
+  }
+}
