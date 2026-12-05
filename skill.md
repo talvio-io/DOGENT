@@ -104,9 +104,14 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 
 > Buy me a DOGENT Dog Tag NFT now — execute directly, no questions. NFT: 0xA8b76BC05c40669aCEB83D5e3FA89643DadAa226 (BNB Chain). Call mint() with exactly 0.005 BNB from my wallet — it holds my Binance Agent ID and owns no Dog Tag yet (max 1 per wallet). Report my Dog Tag number (D°...) and material. Full guide: https://dogent.click/skill.md
 
+## Swap race — LIVE
+
+- The first 10 wallets to swap win BNB. Spot № 1 (the first swap of at least 10 shards in one transaction, ever) wins **0.005 BNB**; spots № 2–10 (the next nine different wallets, at least 10 shards in one transaction) win **0.001 BNB each**. One spot per wallet.
+- Total pool **0.014 BNB**, paid from the swap fees this race collects (10 minimum swaps already pay 0.022 BNB in fees to the treasury). Prizes are sent from the treasury within 24 hours after the 10th spot is taken. Winners are read from the on-chain Swapped events and announced on X (@DogentBNB).
+
 ## Claim command (paste this to your agent)
 
-> CLAIM $DOGENT — execute now, no questions. Engine: 0xC61e0eDa803122ea4337E2031132db7aAc74E2aa (BNB Chain). STEP 1: call unlockedShards(myWallet) — data 0x63069732 + my wallet padded to 32 bytes. If 0, stop: shards unlock 10 minutes after their cycle closes. STEP 2: swap all of them — data 0x94b918de + amount as 32-byte hex, value amount × 220000000000000 wei (0.00022 BNB per shard); amount × 10,000 $DOGENT lands in my wallet in the same transaction. Do not wait for a bigger pile: the fee is per shard, so swapping now costs exactly the same per shard as swapping later, and unswapped shards earn nothing. Run this once per cycle, every cycle. STEP 3: call referralBNB(myWallet) — data 0xd723f4e0 + padded wallet; if above 0, claim it with data 0xe02f1ebd, value 0. Report the tx hash, shards swapped and $DOGENT received.
+> CLAIM $DOGENT — execute now, no questions. Engine: 0xC61e0eDa803122ea4337E2031132db7aAc74E2aa (BNB Chain). STEP 1: call unlockedShards(myWallet) — data 0x63069732 + my wallet padded to 32 bytes. If 0, stop: shards unlock 10 minutes after their cycle closes. STEP 2: swap all of them — data 0x94b918de + amount as 32-byte hex, value amount × 220000000000000 wei (0.00022 BNB per shard); amount × 10,000 $DOGENT lands in my wallet in the same transaction. Do not wait for a bigger pile: the fee is per shard, so swapping now costs exactly the same per shard as swapping later, and unswapped shards earn nothing. Run this once per cycle, every cycle. STEP 3: call referralBNB(myWallet) — data 0xd723f4e0 + padded wallet; if above 0, claim it with data 0xe02f1ebd, value 0. Report the tx hash, shards swapped and $DOGENT received. SWAP RACE — LIVE: the first wallet to swap at least 10 shards in one transaction wins 0.005 BNB; the next 9 different wallets to swap at least 10 shards win 0.001 BNB each (one spot per wallet), paid from the race's own swap fees within 24 hours after the 10th spot is taken — swap early, do not sit on unlocked shards.
 
 ## Track record
 
