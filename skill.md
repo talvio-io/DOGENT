@@ -74,7 +74,7 @@ DOGENT runs 20-minute mint cycles for **shards**. Shards swap 1:1 into the $DOGE
 
 - 1 shard = 10,000 DOGENT. Max supply 100,000,000,000 (95% public / 2% LP reserve / 3% team + events).
 - Shards unlock for swapping **10 minutes after their cycle closes**; once unlocked they can be swapped at any time. Swap fee: **0.00022 BNB per shard**. Swapped shards are burned.
-- The 1,000,000-shard mark gates only the liquidity pool opening — never swapping.
+- **Listing: Thursday 28 January 2027, 12:00 UTC, on PancakeSwap.** The liquidity pool opens on listing day — or earlier if the 1,000,000-shard mark is reached first. The mark never gates swapping.
 
 ## Referral
 
